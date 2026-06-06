@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketgrad"
+version = "0.1.0"
+description = "Market-like optimization on differentiable production graphs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+]
+authors = [
+    { name = "marketgrad contributors" },
+]
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.7",
+    "networkx>=3.0",
+]
+test = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["marketgrad*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
