@@ -16,6 +16,12 @@ authors = [
 ]
 
 [project.optional-dependencies]
+jax = [
+    "jax>=0.4",
+]
+torch = [
+    "torch>=2.0",
+]
 viz = [
     "matplotlib>=3.7",
     "networkx>=3.0",
@@ -23,8 +29,13 @@ viz = [
 test = [
     "pytest>=7.0",
 ]
-torch = [
+test-jax = [
+    "jax>=0.4",
+    "pytest>=7.0",
+]
+test-torch = [
     "torch>=2.0",
+    "pytest>=7.0",
 ]
 
 [tool.setuptools.packages.find]

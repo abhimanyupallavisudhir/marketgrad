@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Mapping, Protocol, Sequence
+from typing import Protocol
 
 import numpy as np
 
 from marketgrad.core.goods import Goods
 from marketgrad.core.types import Array, as_array
-from marketgrad.functions.autodiff import get_backend
+from marketgrad.functions.autodiff import finite_difference_jacobian, get_backend
 
 
 class ProductionFunction(Protocol):
@@ -174,14 +173,14 @@ class CobbDouglasProduction(BindableBundle):
 
 
 class UserProduction(BindableBundle):
-    """User-defined differentiable production with optional Jacobian/VJP.
+    """User-defined differentiable production with optional backend autodiff.
 
     backend="numpy" uses finite differences when derivatives are not supplied.
-    backend="torch" calls the function with torch tensors and uses autograd for
-    missing Jacobian/VJP paths without making torch a required dependency.
+    backend="jax" and backend="torch" use backend autodiff for missing
+    Jacobian/VJP paths without making either dependency required.
     """
 
-    def __init__(self, forward, jacobian=None, vjp=None, *, epsilon: float = 1e-6, backend="numpy"):
+    def __init__(self, forward, jacobian=None, vjp=None, *, epsilon: float = 1e-6, backend=None):
         super().__init__()
         self._forward = forward
         self._jacobian = jacobian
@@ -190,42 +189,22 @@ class UserProduction(BindableBundle):
         self.backend = get_backend(backend)
 
     def forward(self, x: Array) -> Array:
-        if getattr(self.backend, "name", None) == "torch":
-            input_is_tensor = self.backend.is_tensor(x)
-            x_arg = self.backend.tensor(x)
-            result = self._forward(x_arg)
-            if input_is_tensor:
-                return result
-            return np.asarray(self.backend.to_numpy(result), dtype=float).reshape(-1)
-        return np.asarray(self._forward(np.asarray(x, dtype=float)), dtype=float)
+        return self.backend.to_numpy(self._forward(self.backend.array(x)))
 
     def jacobian(self, x: Array) -> Array:
         if self._jacobian is not None:
-            if getattr(self.backend, "name", None) == "torch":
-                x_arg = self.backend.tensor(x)
-                return np.asarray(self.backend.to_numpy(self._jacobian(x_arg)), dtype=float)
-            return np.asarray(self._jacobian(np.asarray(x, dtype=float)), dtype=float)
-        if getattr(self.backend, "name", None) == "torch":
-            return np.asarray(self.backend.jacobian(self._forward, x), dtype=float)
+            return self.backend.to_numpy(self._jacobian(self.backend.array(x)))
         x = np.asarray(x, dtype=float)
-        y0 = self.forward(x)
-        jac = np.zeros((y0.size, x.size), dtype=float)
-        for k in range(x.size):
-            delta = np.zeros_like(x)
-            delta[k] = self.epsilon
-            jac[:, k] = (self.forward(x + delta) - self.forward(x - delta)) / (2 * self.epsilon)
-        return jac
+        if self.backend.name == "numpy":
+            return finite_difference_jacobian(self.forward, x, epsilon=self.epsilon)
+        return self.backend.jacobian(lambda value: self._forward(value), x)
 
     def vjp(self, x: Array, cotangent: Array) -> Array:
         if self._vjp is not None:
-            if getattr(self.backend, "name", None) == "torch":
-                x_arg = self.backend.tensor(x)
-                cotangent_arg = self.backend.tensor(cotangent, like=x_arg)
-                return np.asarray(self.backend.to_numpy(self._vjp(x_arg, cotangent_arg)), dtype=float)
-            return np.asarray(self._vjp(np.asarray(x, dtype=float), np.asarray(cotangent, dtype=float)), dtype=float)
-        if getattr(self.backend, "name", None) == "torch":
-            return np.asarray(self.backend.vjp(self._forward, x, cotangent), dtype=float)
-        return self.jacobian(x).T @ np.asarray(cotangent, dtype=float)
+            return self.backend.to_numpy(self._vjp(self.backend.array(x), self.backend.array(cotangent)))
+        if self.backend.name == "numpy":
+            return self.jacobian(x).T @ np.asarray(cotangent, dtype=float)
+        return self.backend.vjp(lambda value: self._forward(value), x, cotangent)
 
 
 Linear = LinearProduction

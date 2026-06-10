@@ -1,4 +1,8 @@
 from .algorithms import (
+    ADMMConsensusVariables,
+    ADMMHistory,
+    ADMMNodeDualVariables,
+    ADMMNodeVariables,
     ADMMOptimizer,
     AugmentedLagrangianOptimizer,
     DecentralizedMarketSimulator,
@@ -27,12 +31,15 @@ from .diagnostics import (
     welfare_by_node,
 )
 from .functions import (
+    Backend,
+    BackendUnavailableError,
     CES,
     CESUtility,
     CobbDouglas,
     CobbDouglasProduction,
     FixedResource,
     Identity,
+    JaxBackend,
     Linear,
     LinearProduction,
     LinearUtility,
@@ -45,6 +52,7 @@ from .functions import (
     UserUtility,
     ZeroUtility,
     get_backend,
+    is_jax_available,
 )
 from .solvers import (
     AdjointSolver,
@@ -61,9 +69,15 @@ from .solvers import (
 
 __all__ = [
     "ADMMOptimizer",
+    "ADMMConsensusVariables",
+    "ADMMHistory",
+    "ADMMNodeDualVariables",
+    "ADMMNodeVariables",
     "AdjointSolver",
     "Agent",
     "AugmentedLagrangianOptimizer",
+    "Backend",
+    "BackendUnavailableError",
     "CES",
     "CESUtility",
     "CobbDouglas",
@@ -82,6 +96,7 @@ __all__ = [
     "HybridGraphSolver",
     "Identity",
     "ImplicitSCCSolver",
+    "JaxBackend",
     "Linear",
     "LinearSolveResult",
     "LinearProduction",
@@ -110,6 +125,7 @@ __all__ = [
     "flow_residuals",
     "gini",
     "get_backend",
+    "is_jax_available",
     "planner_gap",
     "price_adjoint_correlation",
     "spectral_radius_estimate",

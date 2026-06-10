@@ -1,10 +1,13 @@
 from .autodiff import (
     Backend,
+    BackendUnavailableError,
+    JaxBackend,
     NumpyBackend,
     TorchBackend,
     finite_difference_gradient,
     finite_difference_jacobian,
     get_backend,
+    is_jax_available,
 )
 from .production import (
     CobbDouglas,
@@ -30,12 +33,14 @@ from .utility import (
 
 __all__ = [
     "Backend",
+    "BackendUnavailableError",
     "CES",
     "CESUtility",
     "CobbDouglas",
     "CobbDouglasProduction",
     "FixedResource",
     "Identity",
+    "JaxBackend",
     "Linear",
     "LinearProduction",
     "LinearUtility",
@@ -44,12 +49,13 @@ __all__ = [
     "OutputDisutility",
     "ProductionFunction",
     "Sink",
+    "TorchBackend",
     "UserProduction",
     "UserUtility",
     "UtilityFunction",
     "ZeroUtility",
     "finite_difference_gradient",
     "finite_difference_jacobian",
-    "TorchBackend",
     "get_backend",
+    "is_jax_available",
 ]

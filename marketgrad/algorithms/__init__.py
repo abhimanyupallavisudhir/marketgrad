@@ -1,6 +1,6 @@
 from .logits import shares_to_logits, softmax_logits, softmax_logits_update
 from .mirror import mirror_ascent_update
-from .admm import ADMMOptimizer
+from .admm import ADMMConsensusVariables, ADMMHistory, ADMMNodeDualVariables, ADMMNodeVariables, ADMMOptimizer
 from .augmented_lagrangian import AugmentedLagrangianOptimizer
 from .decentralized import DecentralizedMarketSimulator, MarketHistory
 from .primal_dual import PrimalDualHistory, PrimalDualOptimizer
@@ -9,6 +9,10 @@ from .shares import OptimizationHistory, SharesOptimizer, equilibrium_gap, gradi
 
 __all__ = [
     "ADMMOptimizer",
+    "ADMMConsensusVariables",
+    "ADMMHistory",
+    "ADMMNodeDualVariables",
+    "ADMMNodeVariables",
     "AugmentedLagrangianOptimizer",
     "DecentralizedMarketSimulator",
     "MarketHistory",
