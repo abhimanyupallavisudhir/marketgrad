@@ -5,6 +5,7 @@ import numpy as np
 from marketgrad.core.graph import EconomyGraph
 from marketgrad.core.state import EconomyState
 from marketgrad.core.types import Array, EdgeId, NodeId
+from marketgrad.solvers.linear import solve_linear_system_result
 
 
 class AdjointSolver:
@@ -35,14 +36,20 @@ class AdjointSolver:
         rhs = cyclic_welfare_gradient(graph, state, welfare_weights=self.welfare_weights)
         system = np.eye(rhs.size) - matrix.T
         if self.method in {"direct", "cg", "gmres", "bicgstab", "implicit_autodiff"}:
-            try:
-                flat_lambda = np.linalg.solve(system, rhs)
-                iterations = 1
-                converged = True
-            except np.linalg.LinAlgError:
-                flat_lambda, iterations, converged = self._fixed_point_solve(matrix, rhs)
-        else:
+            result = solve_linear_system_result(
+                system,
+                rhs,
+                method=self.method,
+                max_iterations=self.max_iterations,
+                tolerance=self.tolerance,
+            )
+            flat_lambda = result.x
+            iterations = result.iterations
+            converged = result.converged
+        elif self.method == "fixed_point":
             flat_lambda, iterations, converged = self._fixed_point_solve(matrix, rhs)
+        else:
+            raise ValueError(f"unknown adjoint solver method {self.method!r}")
         residual = system @ flat_lambda - rhs
         input_values = unflatten_node_values(graph, flat_lambda)
         output_values = {}

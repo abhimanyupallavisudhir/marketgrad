@@ -51,6 +51,9 @@ from .solvers import (
     ForwardFixedPointSolver,
     HybridGraphSolver,
     ImplicitSCCSolver,
+    LinearSolveResult,
+    solve_linear_system,
+    solve_linear_system_result,
 )
 
 __all__ = [
@@ -77,6 +80,7 @@ __all__ = [
     "Identity",
     "ImplicitSCCSolver",
     "Linear",
+    "LinearSolveResult",
     "LinearProduction",
     "LinearUtility",
     "LogUtility",
@@ -103,6 +107,8 @@ __all__ = [
     "planner_gap",
     "price_adjoint_correlation",
     "spectral_radius_estimate",
+    "solve_linear_system",
+    "solve_linear_system_result",
     "total_welfare",
     "wealth_gini",
     "welfare_by_node",
