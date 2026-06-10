@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from marketgrad.core.types import Array
+from marketgrad.functions.autodiff import get_backend
 
 
 @dataclass
@@ -23,6 +24,7 @@ def solve_linear_system(
     method: str = "direct",
     max_iterations: int = 10_000,
     tolerance: float = 1e-10,
+    backend=None,
 ) -> Array:
     return solve_linear_system_result(
         matrix,
@@ -30,6 +32,7 @@ def solve_linear_system(
         method=method,
         max_iterations=max_iterations,
         tolerance=tolerance,
+        backend=backend,
     ).x
 
 
@@ -41,13 +44,15 @@ def solve_linear_system_result(
     max_iterations: int = 10_000,
     tolerance: float = 1e-10,
     x0: Array | None = None,
+    backend=None,
 ) -> LinearSolveResult:
+    selected_backend = get_backend(backend)
     matrix = np.asarray(matrix, dtype=float)
     rhs = np.asarray(rhs, dtype=float)
     if rhs.size == 0:
         return LinearSolveResult(rhs.copy(), 0, True, 0.0, method)
     if method in {"direct", "implicit_autodiff"}:
-        x = np.linalg.solve(matrix, rhs)
+        x = selected_backend.to_numpy(selected_backend.solve(matrix, rhs))
         residual_norm = _linear_residual_norm(matrix, x, rhs)
         return LinearSolveResult(x, 1, residual_norm <= tolerance, residual_norm, method)
     if method == "cg":
