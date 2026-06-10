@@ -1,4 +1,8 @@
 from .algorithms import (
+    ADMMConsensusVariables,
+    ADMMHistory,
+    ADMMNodeDualVariables,
+    ADMMNodeVariables,
     ADMMOptimizer,
     AugmentedLagrangianOptimizer,
     DecentralizedMarketSimulator,
@@ -64,6 +68,10 @@ from .solvers import (
 
 __all__ = [
     "ADMMOptimizer",
+    "ADMMConsensusVariables",
+    "ADMMHistory",
+    "ADMMNodeDualVariables",
+    "ADMMNodeVariables",
     "AdjointSolver",
     "Agent",
     "AugmentedLagrangianOptimizer",

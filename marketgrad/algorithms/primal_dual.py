@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -12,18 +13,35 @@ from marketgrad.core.types import Array, NodeId
 from .shares import total_welfare
 
 
+StepSize = float | Mapping[str, float] | Callable[[int], float]
+
+
 @dataclass
 class PrimalDualHistory:
     states: list[EconomyState] = field(default_factory=list)
+    objective: list[float] = field(default_factory=list)
     welfare: list[float] = field(default_factory=list)
     lagrangian: list[float] = field(default_factory=list)
+    primal_residuals: list[float] = field(default_factory=list)
+    dual_residuals: list[float] = field(default_factory=list)
     production_residuals: list[float] = field(default_factory=list)
     flow_residuals: list[float] = field(default_factory=list)
     input_residuals: list[float] = field(default_factory=list)
+    complementarity: list[float] = field(default_factory=list)
+    feasibility: list[float] = field(default_factory=list)
+    gradient_norms: list[float] = field(default_factory=list)
     dual_norms: list[float] = field(default_factory=list)
     primal_grad_norms: list[float] = field(default_factory=list)
     dual_grad_norms: list[float] = field(default_factory=list)
+    step_sizes: list[dict[str, float]] = field(default_factory=list)
     diagnostics: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class _OptimizerState:
+    step: int = 0
+    first_moment: dict[Any, Array] = field(default_factory=dict)
+    second_moment: dict[Any, Array] = field(default_factory=dict)
 
 
 class PrimalDualOptimizer:
@@ -35,8 +53,21 @@ class PrimalDualOptimizer:
         enforce_nonnegativity: bool = True,
         allow_constraint_violation: bool = True,
         rho: float = 1.0,
-        primal_lr: float = 1e-3,
-        dual_lr: float = 1e-2,
+        primal_lr: StepSize = 1e-3,
+        dual_lr: StepSize = 1e-2,
+        primal_optimizer: str = "sgd",
+        dual_optimizer: str = "sgd",
+        primal_lr_decay: float = 0.0,
+        dual_lr_decay: float = 0.0,
+        min_primal_lr: float = 0.0,
+        min_dual_lr: float = 0.0,
+        max_primal_grad_norm: float | None = 100.0,
+        max_dual_grad_norm: float | None = 100.0,
+        dual_update: str = "descent",
+        project_multipliers: bool = False,
+        tolerance: float = 1e-8,
+        optimizer_betas: tuple[float, float] = (0.9, 0.999),
+        optimizer_epsilon: float = 1e-8,
         max_steps: int = 1000,
     ):
         self.graph = graph
@@ -46,46 +77,128 @@ class PrimalDualOptimizer:
         self.rho = rho
         self.primal_lr = primal_lr
         self.dual_lr = dual_lr
+        self.primal_optimizer = primal_optimizer
+        self.dual_optimizer = dual_optimizer
+        self.primal_lr_decay = primal_lr_decay
+        self.dual_lr_decay = dual_lr_decay
+        self.min_primal_lr = min_primal_lr
+        self.min_dual_lr = min_dual_lr
+        self.max_primal_grad_norm = max_primal_grad_norm
+        self.max_dual_grad_norm = max_dual_grad_norm
+        if dual_update not in {"descent", "ascent"}:
+            raise ValueError("dual_update must be 'descent' or 'ascent'")
+        self.dual_update = dual_update
+        self.project_multipliers = project_multipliers
+        self.tolerance = tolerance
+        self.optimizer_betas = optimizer_betas
+        self.optimizer_epsilon = optimizer_epsilon
         self.max_steps = max_steps
 
     def optimize(self, initial_state: EconomyState | None = None, *, max_steps: int | None = None) -> PrimalDualHistory:
         state = self._initial_state(initial_state)
-        multipliers = {
-            "prod": {node: self.graph.goods.zeros() for node in self.graph.nodes},
-            "in": {node: self.graph.goods.zeros() for node in self.graph.nodes},
-            "out": {node: self.graph.goods.zeros() for node in self.graph.nodes},
+        multipliers = self._initial_multipliers(initial_state)
+        primal_optimizer_state = {
+            "x": _OptimizerState(),
+            "y": _OptimizerState(),
+            "q": _OptimizerState(),
         }
+        dual_optimizer_state = {name: _OptimizerState() for name in ("prod", "in", "out")}
         history = PrimalDualHistory()
         max_steps = self.max_steps if max_steps is None else max_steps
-        for _ in range(max_steps):
+        previous_state: EconomyState | None = None
+        previous_residuals = None
+        converged = False
+        for step_index in range(max_steps):
             residuals = compute_primal_dual_residuals(self.graph, state)
             lagrangian_value = augmented_lagrangian(self.graph, state, multipliers, residuals, self.rho)
             grads = self._primal_gradients(state, multipliers, residuals)
+            grads, primal_grad_norm = _clip_nested(grads, self.max_primal_grad_norm)
+            primal_residual = _combined_norm(residuals.values())
+            residual_change = 0.0 if previous_residuals is None else _residual_delta_norm(residuals, previous_residuals)
+            state_change = 0.0 if previous_state is None else _state_delta_norm(state, previous_state)
+            primal_lr = self._max_primal_step_size(step_index)
+            dual_residual = max(residual_change * self.rho, state_change / primal_lr)
+            projected_grad_norm = self._projected_gradient_norm(state, grads, step_index)
+            complementarity = _bound_complementarity(state, grads)
+            feasibility = max(primal_residual, _nonnegativity_violation(state))
+            objective = total_welfare(self.graph, state)
             history.states.append(_copy_state_with_multipliers(state, multipliers))
-            history.welfare.append(total_welfare(self.graph, state))
+            history.objective.append(objective)
+            history.welfare.append(objective)
             history.lagrangian.append(lagrangian_value)
+            history.primal_residuals.append(primal_residual)
+            history.dual_residuals.append(dual_residual)
             history.production_residuals.append(_residual_norm(residuals["prod"]))
             history.flow_residuals.append(_residual_norm(residuals["out"]))
             history.input_residuals.append(_residual_norm(residuals["in"]))
+            history.complementarity.append(complementarity)
+            history.feasibility.append(feasibility)
+            history.gradient_norms.append(projected_grad_norm)
             history.dual_norms.append(_multiplier_norm(multipliers))
-            history.primal_grad_norms.append(_residual_norm(grads["x"]) + _residual_norm(grads["y"]) + _residual_norm(grads["q"]))
-            history.dual_grad_norms.append(_residual_norm(residuals["prod"]) + _residual_norm(residuals["in"]) + _residual_norm(residuals["out"]))
-            state = self._apply_primal_step(state, grads)
-            for node in self.graph.nodes:
-                multipliers["prod"][node] += self.dual_lr * residuals["prod"][node]
-                multipliers["in"][node] += self.dual_lr * residuals["in"][node]
-                multipliers["out"][node] += self.dual_lr * residuals["out"][node]
-        history.diagnostics.update({"steps": len(history.states), "method": self.method, "rho": self.rho})
+            history.primal_grad_norms.append(primal_grad_norm)
+            history.dual_grad_norms.append(primal_residual)
+            history.step_sizes.append(
+                {
+                    "x": self._step_size(self.primal_lr, "x", step_index, self.primal_lr_decay, self.min_primal_lr),
+                    "y": self._step_size(self.primal_lr, "y", step_index, self.primal_lr_decay, self.min_primal_lr),
+                    "q": self._step_size(self.primal_lr, "q", step_index, self.primal_lr_decay, self.min_primal_lr),
+                    "dual": self._step_size(self.dual_lr, "default", step_index, self.dual_lr_decay, self.min_dual_lr),
+                }
+            )
+            if step_index > 0 and feasibility <= self.tolerance and dual_residual <= self.tolerance and projected_grad_norm <= self.tolerance:
+                converged = True
+                break
+            previous_state = state
+            previous_residuals = residuals
+            state = self._apply_primal_step(state, grads, primal_optimizer_state, step_index)
+            dual_residuals = compute_primal_dual_residuals(self.graph, state)
+            dual_grads = {
+                name: {
+                    node: (-value if self.dual_update == "descent" else value)
+                    for node, value in by_node.items()
+                }
+                for name, by_node in dual_residuals.items()
+            }
+            dual_grads, _ = _clip_nested(dual_grads, self.max_dual_grad_norm)
+            for name in ("prod", "in", "out"):
+                lr = self._step_size(self.dual_lr, name, step_index, self.dual_lr_decay, self.min_dual_lr)
+                multipliers[name] = _optimizer_step(
+                    multipliers[name],
+                    dual_grads[name],
+                    dual_optimizer_state[name],
+                    optimizer=self.dual_optimizer,
+                    learning_rate=lr,
+                    betas=self.optimizer_betas,
+                    epsilon=self.optimizer_epsilon,
+                )
+                if self.project_multipliers:
+                    multipliers[name] = {node: np.maximum(value, 0.0) for node, value in multipliers[name].items()}
+        history.diagnostics.update(
+            {
+                "converged": converged,
+                "steps": len(history.states),
+                "method": self.method,
+                "rho": self.rho,
+                "primal_optimizer": self.primal_optimizer,
+                "dual_optimizer": self.dual_optimizer,
+                "dual_update": self.dual_update,
+                "final_multipliers": {
+                    name: {node: value.copy() for node, value in by_node.items()}
+                    for name, by_node in multipliers.items()
+                },
+            }
+        )
         return history
 
     def _initial_state(self, initial_state: EconomyState | None) -> EconomyState:
         if initial_state is not None:
-            return EconomyState(
+            state = EconomyState(
                 x={node: value.copy() for node, value in initial_state.x.items()},
                 y={node: value.copy() for node, value in initial_state.y.items()},
                 q={edge: value.copy() for edge, value in initial_state.q.items()},
                 diagnostics=dict(initial_state.diagnostics),
             )
+            return self._project_state(state)
         x = {node: self.graph.resources[node].copy() for node in self.graph.nodes}
         y = {node: np.asarray(self.graph.nodes[node].production.forward(x[node]), dtype=float) for node in self.graph.nodes}
         q = {edge.id: self.graph.goods.zeros() for edge in self.graph.edges}
@@ -95,7 +208,21 @@ class PrimalDualOptimizer:
                 continue
             for edge in out_edges:
                 q[edge.id] = y[node] / len(out_edges)
-        return EconomyState(x=x, y=y, q=q)
+        return self._project_state(EconomyState(x=x, y=y, q=q))
+
+    def _initial_multipliers(self, initial_state: EconomyState | None):
+        multipliers = {
+            "prod": {node: self.graph.goods.zeros() for node in self.graph.nodes},
+            "in": {node: self.graph.goods.zeros() for node in self.graph.nodes},
+            "out": {node: self.graph.goods.zeros() for node in self.graph.nodes},
+        }
+        if initial_state is None or initial_state.multipliers is None:
+            return multipliers
+        for name in multipliers:
+            for node, value in initial_state.multipliers.get(name, {}).items():
+                if node in multipliers[name]:
+                    multipliers[name][node] = np.asarray(value, dtype=float).copy()
+        return multipliers
 
     def _primal_gradients(self, state: EconomyState, multipliers, residuals):
         grad_x = {node: self.graph.goods.zeros() for node in self.graph.nodes}
@@ -107,22 +234,100 @@ class PrimalDualOptimizer:
                 grad_y[node_id] += np.asarray(node.utility.grad_y(state.x[node_id], state.y[node_id]), dtype=float)
             grad_y[node_id] += multipliers["prod"][node_id] + multipliers["out"][node_id]
             grad_x[node_id] += multipliers["in"][node_id] - np.asarray(node.production.vjp(state.x[node_id], multipliers["prod"][node_id]), dtype=float)
+            grad_x[node_id] += self.rho * np.asarray(node.production.vjp(state.x[node_id], residuals["prod"][node_id]), dtype=float)
             grad_y[node_id] -= self.rho * (residuals["prod"][node_id] + residuals["out"][node_id])
             grad_x[node_id] -= self.rho * residuals["in"][node_id]
         for edge in self.graph.edges:
             grad_q[edge.id] += -multipliers["in"][edge.target] - multipliers["out"][edge.source]
             grad_q[edge.id] += self.rho * residuals["in"][edge.target] + self.rho * residuals["out"][edge.source]
+            if edge.allowed_goods is not None:
+                grad_q[edge.id] = np.where(edge.allowed_goods, grad_q[edge.id], 0.0)
         return {"x": grad_x, "y": grad_y, "q": grad_q}
 
-    def _apply_primal_step(self, state: EconomyState, grads) -> EconomyState:
-        x = {node: state.x[node] + self.primal_lr * grads["x"][node] for node in self.graph.nodes}
-        y = {node: state.y[node] + self.primal_lr * grads["y"][node] for node in self.graph.nodes}
-        q = {edge.id: state.q[edge.id] + self.primal_lr * grads["q"][edge.id] for edge in self.graph.edges}
+    def _apply_primal_step(self, state: EconomyState, grads, optimizer_state, step_index: int) -> EconomyState:
+        x = _optimizer_step(
+            state.x,
+            grads["x"],
+            optimizer_state["x"],
+            optimizer=self.primal_optimizer,
+            learning_rate=self._step_size(self.primal_lr, "x", step_index, self.primal_lr_decay, self.min_primal_lr),
+            betas=self.optimizer_betas,
+            epsilon=self.optimizer_epsilon,
+        )
+        y = _optimizer_step(
+            state.y,
+            grads["y"],
+            optimizer_state["y"],
+            optimizer=self.primal_optimizer,
+            learning_rate=self._step_size(self.primal_lr, "y", step_index, self.primal_lr_decay, self.min_primal_lr),
+            betas=self.optimizer_betas,
+            epsilon=self.optimizer_epsilon,
+        )
+        q = _optimizer_step(
+            state.q,
+            grads["q"],
+            optimizer_state["q"],
+            optimizer=self.primal_optimizer,
+            learning_rate=self._step_size(self.primal_lr, "q", step_index, self.primal_lr_decay, self.min_primal_lr),
+            betas=self.optimizer_betas,
+            epsilon=self.optimizer_epsilon,
+        )
+        return self._project_state(EconomyState(x=x, y=y, q=q))
+
+    def _project_state(self, state: EconomyState) -> EconomyState:
+        x = {node: np.asarray(value, dtype=float).copy() for node, value in state.x.items()}
+        y = {node: np.asarray(value, dtype=float).copy() for node, value in state.y.items()}
+        q = {edge: np.asarray(value, dtype=float).copy() for edge, value in state.q.items()}
         if self.enforce_nonnegativity:
             x = {node: np.maximum(value, 0.0) for node, value in x.items()}
             y = {node: np.maximum(value, 0.0) for node, value in y.items()}
             q = {edge: np.maximum(value, 0.0) for edge, value in q.items()}
+        for edge in self.graph.edges:
+            if edge.id not in q:
+                q[edge.id] = self.graph.goods.zeros()
+            if edge.allowed_goods is not None:
+                q[edge.id] = np.where(edge.allowed_goods, q[edge.id], 0.0)
+            if edge.capacity is not None:
+                q[edge.id] = np.minimum(q[edge.id], edge.capacity)
         return EconomyState(x=x, y=y, q=q)
+
+    def _step_size(self, value: StepSize, block: str, step_index: int, decay: float, minimum: float) -> float:
+        if callable(value):
+            lr = float(value(step_index))
+        elif isinstance(value, Mapping):
+            lr = float(value.get(block, value.get("default", 0.0)))
+        else:
+            lr = float(value)
+        if decay > 0.0:
+            lr = lr / (1.0 + decay * step_index)
+        return max(lr, minimum)
+
+    def _projected_gradient_norm(self, state: EconomyState, grads, step_index: int) -> float:
+        trial = self._project_state(
+            EconomyState(
+                x={
+                    node: state.x[node] + self._step_size(self.primal_lr, "x", step_index, self.primal_lr_decay, self.min_primal_lr) * grads["x"][node]
+                    for node in self.graph.nodes
+                },
+                y={
+                    node: state.y[node] + self._step_size(self.primal_lr, "y", step_index, self.primal_lr_decay, self.min_primal_lr) * grads["y"][node]
+                    for node in self.graph.nodes
+                },
+                q={
+                    edge.id: state.q[edge.id] + self._step_size(self.primal_lr, "q", step_index, self.primal_lr_decay, self.min_primal_lr) * grads["q"][edge.id]
+                    for edge in self.graph.edges
+                },
+            )
+        )
+        return _state_delta_norm(trial, state) / self._max_primal_step_size(step_index)
+
+    def _max_primal_step_size(self, step_index: int) -> float:
+        return max(
+            self._step_size(self.primal_lr, "x", step_index, self.primal_lr_decay, self.min_primal_lr),
+            self._step_size(self.primal_lr, "y", step_index, self.primal_lr_decay, self.min_primal_lr),
+            self._step_size(self.primal_lr, "q", step_index, self.primal_lr_decay, self.min_primal_lr),
+            self.optimizer_epsilon,
+        )
 
 
 def compute_primal_dual_residuals(graph: EconomyGraph, state: EconomyState) -> dict[str, dict[NodeId, Array]]:
@@ -173,3 +378,113 @@ def _residual_norm(values) -> float:
 
 def _multiplier_norm(multipliers) -> float:
     return sum(_residual_norm(by_node) for by_node in multipliers.values())
+
+
+def _optimizer_step(
+    values: dict[Any, Array],
+    gradients: dict[Any, Array],
+    state: _OptimizerState,
+    *,
+    optimizer: str,
+    learning_rate: float,
+    betas: tuple[float, float],
+    epsilon: float,
+) -> dict[Any, Array]:
+    optimizer = optimizer.lower()
+    state.step += 1
+    beta1, beta2 = betas
+    updated = {}
+    for key, value in values.items():
+        gradient = np.asarray(gradients[key], dtype=float)
+        value = np.asarray(value, dtype=float)
+        if optimizer in {"sgd", "gradient", "gradient_ascent"}:
+            delta = learning_rate * gradient
+        elif optimizer == "momentum":
+            velocity = state.first_moment.get(key, np.zeros_like(gradient))
+            velocity = beta1 * velocity + gradient
+            state.first_moment[key] = velocity
+            delta = learning_rate * velocity
+        elif optimizer == "rmsprop":
+            square = state.second_moment.get(key, np.zeros_like(gradient))
+            square = beta2 * square + (1.0 - beta2) * gradient * gradient
+            state.second_moment[key] = square
+            delta = learning_rate * gradient / (np.sqrt(square) + epsilon)
+        elif optimizer == "adam":
+            first = state.first_moment.get(key, np.zeros_like(gradient))
+            second = state.second_moment.get(key, np.zeros_like(gradient))
+            first = beta1 * first + (1.0 - beta1) * gradient
+            second = beta2 * second + (1.0 - beta2) * gradient * gradient
+            state.first_moment[key] = first
+            state.second_moment[key] = second
+            first_hat = first / (1.0 - beta1**state.step)
+            second_hat = second / (1.0 - beta2**state.step)
+            delta = learning_rate * first_hat / (np.sqrt(second_hat) + epsilon)
+        else:
+            raise ValueError(f"unknown optimizer {optimizer!r}")
+        updated[key] = value + delta
+    return updated
+
+
+def _clip_nested(values, max_norm: float | None):
+    norm = _combined_norm(values.values())
+    if max_norm is None or norm <= max_norm or norm == 0.0:
+        return values, norm
+    scale = max_norm / norm
+    return (
+        {
+            name: {key: np.asarray(value, dtype=float) * scale for key, value in by_key.items()}
+            for name, by_key in values.items()
+        },
+        max_norm,
+    )
+
+
+def _combined_norm(groups) -> float:
+    total = 0.0
+    for group in groups:
+        if isinstance(group, dict):
+            total += _combined_norm(group.values()) ** 2
+        else:
+            arr = np.asarray(group, dtype=float)
+            total += float(arr @ arr)
+    return float(np.sqrt(total))
+
+
+def _state_delta_norm(left: EconomyState, right: EconomyState) -> float:
+    total = 0.0
+    for block in ("x", "y", "q"):
+        left_values = getattr(left, block)
+        right_values = getattr(right, block)
+        for key, value in left_values.items():
+            delta = np.asarray(value, dtype=float) - np.asarray(right_values[key], dtype=float)
+            total += float(delta @ delta)
+    return float(np.sqrt(total))
+
+
+def _residual_delta_norm(left, right) -> float:
+    total = 0.0
+    for name, by_node in left.items():
+        for node, value in by_node.items():
+            delta = np.asarray(value, dtype=float) - np.asarray(right[name][node], dtype=float)
+            total += float(delta @ delta)
+    return float(np.sqrt(total))
+
+
+def _nonnegativity_violation(state: EconomyState) -> float:
+    total = 0.0
+    for values in (state.x, state.y, state.q):
+        for value in values.values():
+            negative = np.minimum(np.asarray(value, dtype=float), 0.0)
+            total += float(negative @ negative)
+    return float(np.sqrt(total))
+
+
+def _bound_complementarity(state: EconomyState, grads) -> float:
+    total = 0.0
+    for block in ("x", "y", "q"):
+        values = getattr(state, block)
+        for key, value in values.items():
+            multiplier = np.maximum(-np.asarray(grads[block][key], dtype=float), 0.0)
+            product = np.asarray(value, dtype=float) * multiplier
+            total += float(product @ product)
+    return float(np.sqrt(total))
