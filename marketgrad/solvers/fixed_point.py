@@ -5,6 +5,7 @@ import numpy as np
 from marketgrad.core.graph import EconomyGraph
 from marketgrad.core.state import EconomyState
 from marketgrad.core.types import Array, EdgeId
+from marketgrad.functions.autodiff import get_backend
 
 
 class ForwardFixedPointSolver:
@@ -15,11 +16,13 @@ class ForwardFixedPointSolver:
         max_iterations: int = 10_000,
         tolerance: float = 1e-10,
         damping: float = 0.5,
+        backend=None,
     ):
         self.method = method
         self.max_iterations = max_iterations
         self.tolerance = tolerance
         self.damping = damping
+        self.backend = get_backend(backend)
 
     def solve(
         self,
@@ -38,7 +41,7 @@ class ForwardFixedPointSolver:
             x, iterations, converged, residual_norm = self._broyden(graph, shares, x)
         else:
             raise ValueError(f"unknown fixed-point method {self.method!r}")
-        f_x, y, q = fixed_point_map(graph, x, shares)
+        f_x, y, q = fixed_point_map(graph, x, shares, backend=self.backend)
         residual_norm = float(np.linalg.norm(_flatten(graph, {node: f_x[node] - x[node] for node in graph.nodes})))
         state = EconomyState(
             x=x,
@@ -71,7 +74,7 @@ class ForwardFixedPointSolver:
         residual_norm = np.inf
         iterations = 0
         for iterations in range(1, self.max_iterations + 1):
-            f_x, _, _ = fixed_point_map(graph, x, shares)
+            f_x, _, _ = fixed_point_map(graph, x, shares, backend=self.backend)
             residual_norm = _residual_norm(graph, x, f_x)
             if residual_norm <= self.tolerance:
                 x = f_x
@@ -94,7 +97,7 @@ class ForwardFixedPointSolver:
         residual_norm = np.inf
         iterations = 0
         for iterations in range(1, self.max_iterations + 1):
-            g, _, _ = fixed_point_map(graph, _unflatten(graph, x_flat), shares)
+            g, _, _ = fixed_point_map(graph, _unflatten(graph, x_flat), shares, backend=self.backend)
             g_flat = _flatten(graph, g)
             residual = g_flat - x_flat
             residual_norm = float(np.linalg.norm(residual))
@@ -132,15 +135,15 @@ class ForwardFixedPointSolver:
         iterations = 0
         for iterations in range(1, self.max_iterations + 1):
             x_dict = _unflatten(graph, x_flat)
-            f_x, y, _ = fixed_point_map(graph, x_dict, shares)
+            f_x, y, _ = fixed_point_map(graph, x_dict, shares, backend=self.backend)
             residual = _flatten(graph, f_x) - x_flat
             residual_norm = float(np.linalg.norm(residual))
             if residual_norm <= self.tolerance:
                 converged = True
                 break
-            jacobian = fixed_point_jacobian(graph, x_dict, y, shares) - np.eye(x_flat.size)
+            jacobian = fixed_point_jacobian(graph, x_dict, y, shares, backend=self.backend) - np.eye(x_flat.size)
             try:
-                step = np.linalg.solve(jacobian, -residual)
+                step = self.backend.to_numpy(self.backend.solve(jacobian, -residual))
             except np.linalg.LinAlgError:
                 step, *_ = np.linalg.lstsq(jacobian, -residual, rcond=None)
             x_flat, residual_norm = self._line_search(graph, shares, x_flat, step, residual_norm)
@@ -153,7 +156,7 @@ class ForwardFixedPointSolver:
         x: dict[str, Array],
     ) -> tuple[dict[str, Array], int, bool, float]:
         x_flat = _flatten(graph, x)
-        residual = _fixed_point_residual_flat(graph, shares, x_flat)
+        residual = _fixed_point_residual_flat(graph, shares, x_flat, backend=self.backend)
         residual_norm = float(np.linalg.norm(residual))
         jacobian = -np.eye(x_flat.size)
         converged = residual_norm <= self.tolerance
@@ -163,11 +166,11 @@ class ForwardFixedPointSolver:
                 converged = True
                 break
             try:
-                step = np.linalg.solve(jacobian, -residual)
+                step = self.backend.to_numpy(self.backend.solve(jacobian, -residual))
             except np.linalg.LinAlgError:
                 step, *_ = np.linalg.lstsq(jacobian, -residual, rcond=None)
             new_x, new_residual_norm = self._line_search(graph, shares, x_flat, step, residual_norm)
-            new_residual = _fixed_point_residual_flat(graph, shares, new_x)
+            new_residual = _fixed_point_residual_flat(graph, shares, new_x, backend=self.backend)
             s = new_x - x_flat
             y = new_residual - residual
             denom = float(s @ s)
@@ -191,7 +194,7 @@ class ForwardFixedPointSolver:
         best_norm = residual_norm
         for _ in range(20):
             candidate = np.maximum(x_flat + scale * step, 0.0)
-            candidate_norm = float(np.linalg.norm(_fixed_point_residual_flat(graph, shares, candidate)))
+            candidate_norm = float(np.linalg.norm(_fixed_point_residual_flat(graph, shares, candidate, backend=self.backend)))
             if candidate_norm < best_norm:
                 return candidate, candidate_norm
             scale *= 0.5
@@ -202,8 +205,11 @@ def fixed_point_map(
     graph: EconomyGraph,
     x: dict[str, Array],
     shares: dict[EdgeId, Array],
+    *,
+    backend=None,
 ) -> tuple[dict[str, Array], dict[str, Array], dict[EdgeId, Array]]:
-    y = {node_id: np.asarray(node.production.forward(x[node_id]), dtype=float) for node_id, node in graph.nodes.items()}
+    selected_backend = get_backend(backend)
+    y = {node_id: selected_backend.to_numpy(node.production.forward(x[node_id])) for node_id, node in graph.nodes.items()}
     q: dict[EdgeId, Array] = {}
     incoming = {node_id: graph.resources[node_id].copy() for node_id in graph.nodes}
     for edge in graph.edges:
@@ -223,7 +229,10 @@ def fixed_point_jacobian(
     x: dict[str, Array],
     y: dict[str, Array],
     shares: dict[EdgeId, Array],
+    *,
+    backend=None,
 ) -> Array:
+    selected_backend = get_backend(backend)
     n_nodes = len(graph.nodes)
     n_goods = graph.n_goods
     total = n_nodes * n_goods
@@ -232,7 +241,7 @@ def fixed_point_jacobian(
     for edge in graph.edges:
         source_block = node_index[edge.source] * n_goods
         target_block = node_index[edge.target] * n_goods
-        jac = np.asarray(graph.nodes[edge.source].production.jacobian(x[edge.source]), dtype=float)
+        jac = selected_backend.to_numpy(graph.nodes[edge.source].production.jacobian(x[edge.source]))
         multiplier = np.asarray(shares[edge.id], dtype=float).copy()
         if edge.allowed_goods is not None:
             multiplier = np.where(edge.allowed_goods, multiplier, 0.0)
@@ -257,9 +266,9 @@ def _blend_nonnegative(
     return {node: np.maximum((1.0 - damping) * x[node] + damping * f_x[node], 0.0) for node in graph.nodes}
 
 
-def _fixed_point_residual_flat(graph: EconomyGraph, shares: dict[EdgeId, Array], x_flat: Array) -> Array:
+def _fixed_point_residual_flat(graph: EconomyGraph, shares: dict[EdgeId, Array], x_flat: Array, *, backend=None) -> Array:
     x = _unflatten(graph, x_flat)
-    f_x, _, _ = fixed_point_map(graph, x, shares)
+    f_x, _, _ = fixed_point_map(graph, x, shares, backend=backend)
     return _flatten(graph, f_x) - x_flat
 
 

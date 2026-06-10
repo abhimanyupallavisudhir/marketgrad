@@ -5,6 +5,7 @@ import numpy as np
 from marketgrad.core.graph import EconomyGraph
 from marketgrad.core.state import EconomyState
 from marketgrad.core.types import Array, EdgeId, NodeId
+from marketgrad.functions.autodiff import get_backend
 
 
 def _zero_dict(graph: EconomyGraph) -> dict[NodeId, Array]:
@@ -12,6 +13,9 @@ def _zero_dict(graph: EconomyGraph) -> dict[NodeId, Array]:
 
 
 class DagForwardSolver:
+    def __init__(self, *, backend=None):
+        self.backend = get_backend(backend)
+
     def solve(self, graph: EconomyGraph, shares: dict[EdgeId, Array], initial_state: EconomyState | None = None) -> EconomyState:
         order = graph.topological_order()
         x = _zero_dict(graph)
@@ -22,7 +26,7 @@ class DagForwardSolver:
             for edge in graph.in_edges(node_id):
                 incoming += q[edge.id]
             x[node_id] = graph.resources[node_id].copy() + incoming
-            y[node_id] = np.asarray(graph.nodes[node_id].production.forward(x[node_id]), dtype=float)
+            y[node_id] = self.backend.to_numpy(graph.nodes[node_id].production.forward(x[node_id]))
             for edge in graph.out_edges(node_id):
                 share = np.asarray(shares[edge.id], dtype=float)
                 flow = share * y[node_id]
@@ -47,8 +51,9 @@ class DagForwardSolver:
 
 
 class DagBackwardAdjointSolver:
-    def __init__(self, welfare_weights: dict[NodeId, float] | None = None):
+    def __init__(self, welfare_weights: dict[NodeId, float] | None = None, *, backend=None):
         self.welfare_weights = welfare_weights or {}
+        self.backend = get_backend(backend)
 
     def solve(self, graph: EconomyGraph, state: EconomyState, shares: dict[EdgeId, Array] | None = None) -> EconomyState:
         if shares is None:
@@ -63,13 +68,13 @@ class DagBackwardAdjointSolver:
             grad_y = graph.goods.zeros()
             grad_x = graph.goods.zeros()
             if node.utility is not None:
-                grad_y += weight * np.asarray(node.utility.grad_y(state.x[node_id], state.y[node_id]), dtype=float)
-                grad_x += weight * np.asarray(node.utility.grad_x(state.x[node_id], state.y[node_id]), dtype=float)
+                grad_y += weight * self.backend.to_numpy(node.utility.grad_y(state.x[node_id], state.y[node_id]))
+                grad_x += weight * self.backend.to_numpy(node.utility.grad_x(state.x[node_id], state.y[node_id]))
             routed_value = graph.goods.zeros()
             for edge in graph.out_edges(node_id):
                 routed_value += np.asarray(shares[edge.id], dtype=float) * input_values[edge.target]
             output_values[node_id] = grad_y + routed_value
-            input_values[node_id] = grad_x + np.asarray(node.production.vjp(state.x[node_id], output_values[node_id]), dtype=float)
+            input_values[node_id] = grad_x + self.backend.to_numpy(node.production.vjp(state.x[node_id], output_values[node_id]))
         state.input_values = input_values
         state.output_values = output_values
         state.prices = input_values
@@ -77,9 +82,9 @@ class DagBackwardAdjointSolver:
 
 
 class DagForwardBackwardSolver:
-    def __init__(self, welfare_weights: dict[NodeId, float] | None = None):
-        self.forward_solver = DagForwardSolver()
-        self.backward_solver = DagBackwardAdjointSolver(welfare_weights=welfare_weights)
+    def __init__(self, welfare_weights: dict[NodeId, float] | None = None, *, backend=None):
+        self.forward_solver = DagForwardSolver(backend=backend)
+        self.backward_solver = DagBackwardAdjointSolver(welfare_weights=welfare_weights, backend=backend)
 
     def solve(self, graph: EconomyGraph, shares: dict[EdgeId, Array]) -> EconomyState:
         state = self.forward_solver.solve(graph, shares)

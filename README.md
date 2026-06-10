@@ -15,3 +15,10 @@ Run the test suite with:
 ```bash
 python -m pytest
 ```
+
+JAX and PyTorch are optional. Install `marketgrad[jax]` to use
+`backend="jax"` with `UserProduction`, `UserUtility`, dense linear solves, DAG
+solvers, and cyclic fixed-point/adjoint solvers. Install `marketgrad[torch]`
+to use `backend="torch"` with the same user-defined production and utility
+interfaces. Without either extra, the default NumPy backend and
+finite-difference autodiff remain unchanged.

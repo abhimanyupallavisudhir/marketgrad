@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -49,6 +50,11 @@ class DecentralizedMarketSimulator:
         price_update="tatonnement",
         production_timing: str = "same_tick",
         update_schedule: str = "simultaneous",
+        update_order: (
+            Sequence[NodeId] | Callable[[int, EconomyGraph, np.random.Generator], Sequence[NodeId]] | None
+        ) = None,
+        rng_seed: int | None = None,
+        rng: np.random.Generator | None = None,
         initial_prices=None,
         initial_wealths=None,
         initial_budgets=None,
@@ -64,6 +70,11 @@ class DecentralizedMarketSimulator:
         self.price_update = resolve_price_update(price_update)
         self.production_timing = production_timing
         self.update_schedule = update_schedule
+        self.update_order = update_order
+        if rng is not None and rng_seed is not None:
+            raise ValueError("pass either rng or rng_seed, not both")
+        self.rng = rng if rng is not None else np.random.default_rng(rng_seed)
+        self.rng_seed = rng_seed
         self.max_ticks = max_ticks
         self.spending_fraction = spending_fraction
         self.cyclic_mode = cyclic_mode
@@ -78,71 +89,152 @@ class DecentralizedMarketSimulator:
             for agent_id, agent in self.agents.items()
         }
         self._attach_agent_ownership()
+        self._validate_update_schedule()
 
     def run(self, *, max_ticks: int | None = None) -> MarketHistory:
         max_ticks = self.max_ticks if max_ticks is None else max_ticks
         history = MarketHistory()
         state = self._initial_state()
         initial_money = sum(self.wealths.values())
-        for _ in range(max_ticks):
-            supply = {node: np.maximum(state.y[node].copy(), 0.0) for node in self.graph.nodes}
-            bids = self.bid_policy.compute_edge_bids(
-                self.graph,
-                state,
-                self.prices,
-                self.wealths,
-                spending_fraction=self.spending_fraction,
-            )
-            bids = self._cap_bids_by_wealth(bids)
-            trades, payments, unmet = self.clearing.clear(self.graph, supply, bids, self.prices)
-            effective_limits = effective_budget_limits(self.budget_limits, self.wealths)
-            trades, payments = self._cap_trades_and_payments_by_budget(trades, payments, effective_limits)
-            slack = budget_slacks(self.graph, payments, effective_limits, payments_are_values=True)
-            spend = budget_spending(self.graph, payments, payments_are_values=True)
-            profits = self._apply_payments(payments)
-            next_state = self._state_from_trades(trades)
-            self.prices = self.price_update.update(self.graph, self.prices, supply, bids, trades)
-            next_state.prices = {node: value.copy() for node, value in self.prices.items()}
-            next_state.wealths = self.wealths.copy()
-            next_state.inventories = {agent: inv.copy() for agent, inv in self.inventories.items()}
-            next_state.bids = bids
-            next_state.diagnostics.update(
-                {
-                    "supply": {node: value.copy() for node, value in supply.items()},
-                    "payments": payments,
-                    "budget_spend": spend,
-                    "budget_slack": slack,
-                    "constraint_violations": market_constraint_violations(
-                        self.graph,
-                        trades,
-                        supply,
-                        self.wealths,
-                        payments=payments,
-                        budget_limits=effective_limits,
-                    ),
-                    "trade_volume": float(sum(np.sum(flow) for flow in trades.values())),
-                    "unmet_demand_norm": float(np.linalg.norm(np.concatenate([value for value in unmet.values()])) if unmet else 0.0),
-                }
-            )
-            history.states.append(next_state)
-            history.welfare.append(total_welfare(self.graph, next_state))
-            history.wealths.append(self.wealths.copy())
-            history.prices.append({node: value.copy() for node, value in self.prices.items()})
-            history.bids.append({edge: value.copy() for edge, value in bids.items()})
-            history.trades.append({edge: value.copy() for edge, value in trades.items()})
-            history.inventories.append({agent: inv.copy() for agent, inv in self.inventories.items()})
-            history.profits.append(profits)
-            history.unmet_demands.append(unmet)
+        update_orders = []
+        for tick in range(max_ticks):
+            if self.update_schedule == "simultaneous":
+                next_state, supply, bids, trades, payments, profits, unmet, order = self._simultaneous_tick(state)
+            else:
+                next_state, supply, bids, trades, payments, profits, unmet, order = self._scheduled_tick(state, tick)
+            update_orders.append(order)
+            self._record_tick(history, next_state, supply, bids, trades, payments, profits, unmet, order)
             state = next_state
         history.diagnostics.update(
             {
                 "ticks": len(history.states),
                 "money_conservation_error": abs(sum(self.wealths.values()) - initial_money),
                 "update_schedule": self.update_schedule,
+                "update_orders": update_orders,
                 "cyclic_mode": self.cyclic_mode,
             }
         )
         return history
+
+    def _simultaneous_tick(self, state: EconomyState):
+        start_wealths = self.wealths.copy()
+        supply = {node: np.maximum(state.y[node].copy(), 0.0) for node in self.graph.nodes}
+        bids = self.bid_policy.compute_edge_bids(
+            self.graph,
+            state,
+            self.prices,
+            self.wealths,
+            spending_fraction=self.spending_fraction,
+        )
+        effective_limits = self._remaining_budget_limits(wealths=start_wealths)
+        bids = self._cap_bids_by_wealth(bids, limits=effective_limits)
+        trades, payments, unmet = self.clearing.clear(self.graph, supply, bids, self.prices)
+        trades, payments = self._cap_trades_and_payments_by_budget(trades, payments, limits=effective_limits)
+        spend = budget_spending(self.graph, payments, payments_are_values=True)
+        slack = budget_slacks(self.graph, payments, effective_limits, payments_are_values=True)
+        profits = self._apply_payments(payments)
+        next_state = self._state_from_trades(trades)
+        self.prices = self.price_update.update(self.graph, self.prices, supply, bids, trades)
+        next_state.diagnostics.update(
+            {
+                "budget_effective_limits": dict(effective_limits),
+                "budget_spend": spend,
+                "budget_slack": slack,
+            }
+        )
+        return next_state, supply, bids, trades, payments, profits, unmet, list(self.graph.nodes)
+
+    def _scheduled_tick(self, state: EconomyState, tick: int):
+        order = self._order_for_tick(tick)
+        spent = {agent_id: 0.0 for agent_id in self.budget_limits}
+        working = self._copy_state(state)
+        trades = {edge.id: working.q[edge.id].copy() for edge in self.graph.edges}
+        bids = {edge.id: self.graph.goods.zeros() for edge in self.graph.edges}
+        payments = {edge.id: self.graph.goods.zeros() for edge in self.graph.edges}
+        unmet = {node: self.graph.goods.zeros() for node in self.graph.nodes}
+        supply = {node: np.maximum(working.y[node].copy(), 0.0) for node in self.graph.nodes}
+        profits = {agent: 0.0 for agent in self.agents}
+
+        for source in order:
+            current_supply = {node: np.maximum(working.y[node].copy(), 0.0) for node in self.graph.nodes}
+            step_bids = self.bid_policy.compute_edge_bids(
+                self.graph,
+                working,
+                self.prices,
+                self.wealths,
+                spending_fraction=self.spending_fraction,
+            )
+            step_limits = self._remaining_budget_limits(spent=spent)
+            step_bids = self._cap_bids_by_wealth(self._bids_for_source(source, step_bids), limits=step_limits)
+            step_trades, step_payments, step_unmet = self.clearing.clear(self.graph, current_supply, step_bids, self.prices)
+            step_trades, step_payments = self._cap_trades_and_payments_by_budget(step_trades, step_payments, limits=step_limits)
+            step_spend = budget_spending(self.graph, step_payments, payments_are_values=True)
+            for buyer, amount in step_spend.items():
+                if buyer in spent:
+                    spent[buyer] = spent.get(buyer, 0.0) + amount
+            step_profits = self._apply_payments(step_payments)
+
+            for agent, profit in step_profits.items():
+                profits[agent] = profits.get(agent, 0.0) + profit
+            for node, value in step_unmet.items():
+                unmet[node] += value
+            for edge in self.graph.out_edges(source):
+                edge_id = edge.id
+                bids[edge_id] = step_bids[edge_id].copy()
+                trades[edge_id] = step_trades[edge_id].copy()
+                payments[edge_id] += step_payments[edge_id]
+                working.q[edge_id] = trades[edge_id].copy()
+            for target in {edge.target for edge in self.graph.out_edges(source)}:
+                self._refresh_node_from_trades(working, target, trades)
+
+            new_prices = self.price_update.update(self.graph, self.prices, current_supply, step_bids, step_trades)
+            self.prices[source] = new_prices[source].copy()
+            supply[source] = current_supply[source].copy()
+
+        payments_spend = budget_spending(self.graph, payments, payments_are_values=True)
+        effective_limits = self._remaining_budget_limits(spent=spent)
+        budget_slack = budget_slacks(self.graph, payments, effective_limits, payments_are_values=True)
+        working.diagnostics.update(
+            {
+                "budget_effective_limits": dict(effective_limits),
+                "budget_spend": payments_spend,
+                "budget_slack": budget_slack,
+            }
+        )
+        return working, supply, bids, trades, payments, profits, unmet, order
+
+    def _record_tick(self, history, next_state, supply, bids, trades, payments, profits, unmet, order) -> None:
+        next_state.prices = {node: value.copy() for node, value in self.prices.items()}
+        next_state.wealths = self.wealths.copy()
+        next_state.inventories = {agent: inv.copy() for agent, inv in self.inventories.items()}
+        next_state.bids = {edge: value.copy() for edge, value in bids.items()}
+        budget_limits = next_state.diagnostics.get("budget_effective_limits")
+        next_state.diagnostics.update(
+            {
+                "supply": {node: value.copy() for node, value in supply.items()},
+                "payments": {edge: value.copy() for edge, value in payments.items()},
+                "constraint_violations": market_constraint_violations(
+                    self.graph,
+                    trades,
+                    supply,
+                    self.wealths,
+                    payments=payments,
+                    budget_limits=budget_limits,
+                ),
+                "trade_volume": float(sum(np.sum(flow) for flow in trades.values())),
+                "unmet_demand_norm": float(np.linalg.norm(np.concatenate([value for value in unmet.values()])) if unmet else 0.0),
+                "update_order": list(order),
+            }
+        )
+        history.states.append(next_state)
+        history.welfare.append(total_welfare(self.graph, next_state))
+        history.wealths.append(self.wealths.copy())
+        history.prices.append({node: value.copy() for node, value in self.prices.items()})
+        history.bids.append({edge: value.copy() for edge, value in bids.items()})
+        history.trades.append({edge: value.copy() for edge, value in trades.items()})
+        history.inventories.append({agent: inv.copy() for agent, inv in self.inventories.items()})
+        history.profits.append(profits)
+        history.unmet_demands.append(unmet)
 
     def _initial_state(self) -> EconomyState:
         shares = self._uniform_shares()
@@ -162,6 +254,71 @@ class DecentralizedMarketSimulator:
         y = {node: np.asarray(self.graph.nodes[node].production.forward(x[node]), dtype=float) for node in self.graph.nodes}
         return EconomyState(x=x, y=y, q={edge: value.copy() for edge, value in trades.items()})
 
+    def _copy_state(self, state: EconomyState) -> EconomyState:
+        return EconomyState(
+            x={node: value.copy() for node, value in state.x.items()},
+            y={node: value.copy() for node, value in state.y.items()},
+            q={edge: value.copy() for edge, value in state.q.items()},
+            shares=None if state.shares is None else {edge: value.copy() for edge, value in state.shares.items()},
+            input_values=None if state.input_values is None else {node: value.copy() for node, value in state.input_values.items()},
+            output_values=None if state.output_values is None else {node: value.copy() for node, value in state.output_values.items()},
+        )
+
+    def _refresh_node_from_trades(self, state: EconomyState, node: NodeId, trades) -> None:
+        x = self.graph.resources[node].copy()
+        for edge in self.graph.in_edges(node):
+            x += trades[edge.id]
+        state.x[node] = x
+        state.y[node] = np.asarray(self.graph.nodes[node].production.forward(x), dtype=float)
+
+    def _bids_for_source(self, source: NodeId, bids):
+        local = {edge.id: self.graph.goods.zeros() for edge in self.graph.edges}
+        for edge in self.graph.out_edges(source):
+            local[edge.id] = bids[edge.id].copy()
+        return local
+
+    def _remaining_budget_limits(self, *, wealths: dict[AgentId, float] | None = None, spent=None) -> dict[AgentId, float]:
+        wealths = self.wealths if wealths is None else wealths
+        spent = spent or {}
+        limits = effective_budget_limits(self.budget_limits, wealths)
+        for agent_id, wealth in wealths.items():
+            if agent_id not in self.budget_limits:
+                limits[agent_id] = float(wealth)
+                continue
+            remaining = max(float(limits.get(agent_id, wealth)) - float(spent.get(agent_id, 0.0)), 0.0)
+            limits[agent_id] = remaining
+        return limits
+
+    def _order_for_tick(self, tick: int) -> list[NodeId]:
+        if self.update_schedule == "sequential":
+            return list(self.graph.nodes)
+        if self.update_schedule == "random_async":
+            return [str(node) for node in self.rng.permutation(list(self.graph.nodes))]
+        if self.update_schedule == "custom":
+            if self.update_order is None:
+                raise ValueError("update_order is required when update_schedule='custom'")
+            order = self.update_order(tick, self.graph, self.rng) if callable(self.update_order) else self.update_order
+            return self._validate_update_order(order)
+        raise ValueError(f"unknown update_schedule {self.update_schedule!r}")
+
+    def _validate_update_schedule(self) -> None:
+        valid = {"simultaneous", "sequential", "random_async", "custom"}
+        if self.update_schedule not in valid:
+            raise ValueError(f"unknown update_schedule {self.update_schedule!r}")
+        if self.update_schedule == "custom" and self.update_order is None:
+            raise ValueError("update_order is required when update_schedule='custom'")
+        if self.update_order is not None and not callable(self.update_order):
+            self._validate_update_order(self.update_order)
+
+    def _validate_update_order(self, order) -> list[NodeId]:
+        if isinstance(order, str):
+            raise TypeError("update_order must be a sequence of node ids, not a string")
+        out = [str(node) for node in order]
+        unknown = [node for node in out if node not in self.graph.nodes]
+        if unknown:
+            raise ValueError(f"update_order contains unknown nodes: {unknown!r}")
+        return out
+
     def _uniform_shares(self):
         shares = {edge.id: self.graph.goods.zeros() for edge in self.graph.edges}
         for source in self.graph.nodes:
@@ -173,9 +330,9 @@ class DecentralizedMarketSimulator:
                         shares[edge.id][good] = 1.0 / len(active)
         return shares
 
-    def _cap_bids_by_wealth(self, bids):
+    def _cap_bids_by_wealth(self, bids, *, limits=None):
         capped = {edge: value.copy() for edge, value in bids.items()}
-        limits = effective_budget_limits(self.budget_limits, self.wealths)
+        limits = self._remaining_budget_limits() if limits is None else limits
         spending = budget_spending(self.graph, capped, payments_are_values=True)
         for buyer, total in spending.items():
             limit = limits.get(buyer, self.wealths.get(buyer, 0.0))
@@ -188,9 +345,10 @@ class DecentralizedMarketSimulator:
                     capped[edge.id] = capped[edge.id] * scale
         return capped
 
-    def _cap_trades_and_payments_by_budget(self, trades, payments, limits):
+    def _cap_trades_and_payments_by_budget(self, trades, payments, *, limits=None):
         capped_trades = {edge: value.copy() for edge, value in trades.items()}
         capped_payments = {edge: value.copy() for edge, value in payments.items()}
+        limits = self._remaining_budget_limits() if limits is None else limits
         spending = budget_spending(self.graph, capped_payments, payments_are_values=True)
         for buyer, total in spending.items():
             limit = limits.get(buyer)
