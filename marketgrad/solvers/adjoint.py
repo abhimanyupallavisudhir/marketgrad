@@ -27,13 +27,14 @@ class AdjointSolver:
         graph: EconomyGraph,
         state: EconomyState,
         shares: dict[EdgeId, Array] | None = None,
+        output_value_offsets: dict[NodeId, Array] | None = None,
     ) -> EconomyState:
         if shares is None:
             if state.shares is None:
                 raise ValueError("shares are required for cyclic adjoints")
             shares = state.shares
         matrix = cyclic_jacobian_f_map(graph, state, shares)
-        rhs = cyclic_welfare_gradient(graph, state, welfare_weights=self.welfare_weights)
+        rhs = cyclic_welfare_gradient(graph, state, welfare_weights=self.welfare_weights, output_value_offsets=output_value_offsets)
         system = np.eye(rhs.size) - matrix.T
         if self.method in {"direct", "cg", "gmres", "bicgstab", "implicit_autodiff"}:
             result = solve_linear_system_result(
@@ -55,6 +56,8 @@ class AdjointSolver:
         output_values = {}
         for node_id, node in graph.nodes.items():
             output_values[node_id] = np.asarray(node.utility.grad_y(state.x[node_id], state.y[node_id]), dtype=float) if node.utility is not None else graph.goods.zeros()
+            if output_value_offsets is not None:
+                output_values[node_id] = output_values[node_id] + np.asarray(output_value_offsets.get(node_id, graph.goods.zeros()), dtype=float)
         state.input_values = input_values
         state.output_values = output_values
         state.prices = input_values
@@ -105,6 +108,7 @@ def cyclic_welfare_gradient(
     state: EconomyState,
     *,
     welfare_weights: dict[NodeId, float] | None = None,
+    output_value_offsets: dict[NodeId, Array] | None = None,
 ) -> Array:
     parts = []
     welfare_weights = welfare_weights or {}
@@ -114,7 +118,11 @@ def cyclic_welfare_gradient(
         if node.utility is not None:
             grad += weight * np.asarray(node.utility.grad_x(state.x[node_id], state.y[node_id]), dtype=float)
             grad_y = weight * np.asarray(node.utility.grad_y(state.x[node_id], state.y[node_id]), dtype=float)
-            grad += np.asarray(node.production.vjp(state.x[node_id], grad_y), dtype=float)
+        else:
+            grad_y = graph.goods.zeros()
+        if output_value_offsets is not None:
+            grad_y = grad_y + np.asarray(output_value_offsets.get(node_id, graph.goods.zeros()), dtype=float)
+        grad += np.asarray(node.production.vjp(state.x[node_id], grad_y), dtype=float)
         parts.append(grad)
     return np.concatenate(parts) if parts else np.array([], dtype=float)
 
