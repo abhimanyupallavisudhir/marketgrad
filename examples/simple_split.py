@@ -1,4 +1,7 @@
 import marketgrad as mg
+import marketgrad.viz as viz
+
+from _visualization import artifact_dir, print_artifacts, save_figure
 
 
 def build_graph():
@@ -12,7 +15,16 @@ def build_graph():
 
 
 if __name__ == "__main__":
+    out_dir = artifact_dir("simple_split")
     optimizer = mg.SharesOptimizer(build_graph(), learning_rate=0.05)
     history = optimizer.optimize(max_steps=500)
     print(history.diagnostics["final_shares"])
     print(history.welfare[-1])
+
+    graph = optimizer.graph
+    paths = [
+        save_figure(viz.plot_planner_dashboard(graph, history, good="grain"), out_dir / "planner_dashboard.png"),
+        save_figure(viz.plot_graph(graph).figure, out_dir / "network.png"),
+        save_figure(viz.plot_shares_over_time(history, "farm", good=0).figure, out_dir / "routing_shares.png"),
+    ]
+    print_artifacts(paths)
