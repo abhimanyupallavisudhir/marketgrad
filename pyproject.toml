@@ -23,6 +23,9 @@ viz = [
 test = [
     "pytest>=7.0",
 ]
+torch = [
+    "torch>=2.0",
+]
 
 [tool.setuptools.packages.find]
 include = ["marketgrad*"]

@@ -1,4 +1,11 @@
-from .autodiff import Backend, finite_difference_gradient, finite_difference_jacobian
+from .autodiff import (
+    Backend,
+    NumpyBackend,
+    TorchBackend,
+    finite_difference_gradient,
+    finite_difference_jacobian,
+    get_backend,
+)
 from .production import (
     CobbDouglas,
     CobbDouglasProduction,
@@ -33,6 +40,7 @@ __all__ = [
     "LinearProduction",
     "LinearUtility",
     "LogUtility",
+    "NumpyBackend",
     "OutputDisutility",
     "ProductionFunction",
     "Sink",
@@ -42,4 +50,6 @@ __all__ = [
     "ZeroUtility",
     "finite_difference_gradient",
     "finite_difference_jacobian",
+    "TorchBackend",
+    "get_backend",
 ]
