@@ -8,7 +8,17 @@ from .algorithms import (
     PrimalDualOptimizer,
     SharesOptimizer,
 )
-from .core import Agent, EconomyGraph, EconomyState, Edge, Goods, GraphTopology, Node
+from .core import (
+    Agent,
+    EconomyGraph,
+    EconomyState,
+    Edge,
+    Goods,
+    GraphTopology,
+    Node,
+    budget_slacks,
+    budget_spending,
+)
 from .diagnostics import (
     active_edges,
     allocation_distance,
@@ -97,6 +107,8 @@ __all__ = [
     "ZeroUtility",
     "active_edges",
     "allocation_distance",
+    "budget_slacks",
+    "budget_spending",
     "check_adjoint_gradients",
     "check_primal_dual_gradients",
     "check_share_gradients",

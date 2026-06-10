@@ -5,9 +5,17 @@ from typing import Any
 
 import numpy as np
 
+from marketgrad.core.agents import Agent
+from marketgrad.core.budget import (
+    attach_agent_ownership,
+    budget_limits,
+    budget_residuals_from_slack,
+    budget_slacks,
+    edge_payment_prices,
+)
 from marketgrad.core.graph import EconomyGraph
 from marketgrad.core.state import EconomyState
-from marketgrad.core.types import Array, EdgeId, NodeId
+from marketgrad.core.types import AgentId, Array, EdgeId, NodeId
 from marketgrad.solvers import AdjointSolver, DagBackwardAdjointSolver, DagForwardSolver, ForwardFixedPointSolver
 
 from .logits import softmax_logits_update
@@ -22,6 +30,7 @@ class OptimizationHistory:
     share_grad_norms: list[float] = field(default_factory=list)
     equilibrium_gaps: list[float] = field(default_factory=list)
     constraint_residuals: list[float] = field(default_factory=list)
+    budget_slacks: list[dict[AgentId, float]] = field(default_factory=list)
     price_histories: list[dict[NodeId, Array]] = field(default_factory=list)
     diagnostics: dict[str, Any] = field(default_factory=dict)
 
@@ -48,6 +57,10 @@ class SharesOptimizer:
         adjoint_iterations_per_step: int = 10,
         damping: float = 0.5,
         welfare_weights: dict[NodeId, float] | None = None,
+        agents: dict[AgentId, Agent] | list[Agent] | None = None,
+        budgets: dict[AgentId, float] | None = None,
+        budget_prices: dict[EdgeId, Array | float] | None = None,
+        budget_penalty: float = 0.0,
     ):
         self.graph = graph
         self.forward_solver = forward_solver
@@ -67,6 +80,11 @@ class SharesOptimizer:
         self.adjoint_iterations_per_step = adjoint_iterations_per_step
         self.damping = damping
         self.welfare_weights = welfare_weights or {}
+        self.agents = _normalize_agents(agents)
+        attach_agent_ownership(self.graph, self.agents)
+        self.budget_limits = budget_limits(self.agents, budgets, use_wealth=True)
+        self.budget_prices = budget_prices
+        self.budget_penalty = float(budget_penalty)
         self._logits = None
         self._last_state: EconomyState | None = None
 
@@ -141,7 +159,25 @@ class SharesOptimizer:
             gradients[edge.id] = np.asarray(state.y[edge.source], dtype=float) * np.asarray(adjoints[edge.target], dtype=float)
             if edge.allowed_goods is not None:
                 gradients[edge.id] = np.where(edge.allowed_goods, gradients[edge.id], 0.0)
+        self._apply_budget_penalty_gradients(state, gradients)
         return gradients
+
+    def _apply_budget_penalty_gradients(self, state: EconomyState, gradients: dict[EdgeId, Array]) -> None:
+        if not self.budget_limits or self.budget_penalty <= 0:
+            return
+        slack = self._budget_slack(state)
+        residual = budget_residuals_from_slack(slack)
+        for edge in self.graph.edges:
+            buyer = self.graph.nodes[edge.target].owner or edge.target
+            pressure = self.budget_penalty * residual.get(buyer, 0.0)
+            if pressure <= 0:
+                continue
+            gradients[edge.id] -= pressure * edge_payment_prices(self.graph, edge.id, edge_prices=self.budget_prices) * state.y[edge.source]
+
+    def _budget_slack(self, state: EconomyState) -> dict[AgentId, float]:
+        if not self.budget_limits:
+            return {}
+        return budget_slacks(self.graph, state.q, self.budget_limits, edge_prices=self.budget_prices)
 
     def step(self, shares: dict[EdgeId, Array], gradients: dict[EdgeId, Array]) -> dict[EdgeId, Array]:
         if self.update_rule == "mirror_ascent":
@@ -196,11 +232,14 @@ class SharesOptimizer:
             grad_norm = gradient_norm(gradients)
             welfare = total_welfare(self.graph, state, self.welfare_weights)
             gap = equilibrium_gap(self.graph, shares, state.input_values or {})
+            budget_slack = self._budget_slack(state)
+            state.diagnostics["budget_slack"] = dict(budget_slack)
             history.states.append(state)
             history.welfare.append(welfare)
             history.share_grad_norms.append(grad_norm)
             history.equilibrium_gaps.append(gap)
             history.constraint_residuals.append(float(state.diagnostics.get("forward_residual_norm", 0.0)))
+            history.budget_slacks.append(dict(budget_slack))
             history.price_histories.append({node: value.copy() for node, value in (state.input_values or {}).items()})
             if grad_norm <= tolerance:
                 converged = True
@@ -219,6 +258,7 @@ class SharesOptimizer:
                 "converged": converged,
                 "steps": len(history.states),
                 "final_shares": {edge_id: value.copy() for edge_id, value in shares.items()},
+                "final_budget_slack": dict(history.budget_slacks[-1]) if history.budget_slacks else {},
                 "cyclic_mode": self.resolved_cyclic_mode(),
                 "update_rule": self.update_rule,
             }
@@ -271,3 +311,25 @@ def equilibrium_gap(graph: EconomyGraph, shares: dict[EdgeId, Array], input_valu
             if len(values) > 1:
                 gaps.append(max(values) - min(values))
     return float(max(gaps, default=0.0))
+
+
+def _normalize_agents(agents) -> dict[AgentId, Agent] | None:
+    if agents is None:
+        return None
+    if isinstance(agents, dict):
+        out = {}
+        for agent_id, agent in agents.items():
+            if not isinstance(agent, Agent):
+                raise TypeError("agents dict values must be Agent instances")
+            if not agent.id:
+                agent.id = str(agent_id)
+            out[str(agent_id)] = agent
+        return out
+    out = {}
+    for index, agent in enumerate(agents):
+        if not isinstance(agent, Agent):
+            raise TypeError("agents must be Agent instances")
+        if not agent.id:
+            agent.id = f"agent_{index}"
+        out[agent.id] = agent
+    return out

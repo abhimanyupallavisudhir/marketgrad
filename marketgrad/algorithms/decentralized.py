@@ -6,6 +6,14 @@ from typing import Any
 import numpy as np
 
 from marketgrad.core.agents import Agent
+from marketgrad.core.budget import (
+    attach_agent_ownership,
+    budget_constraint_violations,
+    budget_limits,
+    budget_slacks,
+    budget_spending,
+    effective_budget_limits,
+)
 from marketgrad.core.graph import EconomyGraph
 from marketgrad.core.state import EconomyState
 from marketgrad.core.types import AgentId, Array, EdgeId, NodeId
@@ -43,6 +51,7 @@ class DecentralizedMarketSimulator:
         update_schedule: str = "simultaneous",
         initial_prices=None,
         initial_wealths=None,
+        initial_budgets=None,
         max_ticks: int = 1000,
         spending_fraction: float = 0.5,
         cyclic_mode: str = "dynamic",
@@ -63,6 +72,7 @@ class DecentralizedMarketSimulator:
         self.wealths = {agent_id: float(agent.wealth) for agent_id, agent in self.agents.items()}
         if initial_wealths is not None:
             self.wealths.update({agent_id: float(value) for agent_id, value in initial_wealths.items()})
+        self.budget_limits = budget_limits(self.agents, initial_budgets, use_wealth=False)
         self.inventories = {
             agent_id: (graph.goods.zeros() if agent.inventory is None else np.asarray(agent.inventory, dtype=float).copy())
             for agent_id, agent in self.agents.items()
@@ -85,6 +95,10 @@ class DecentralizedMarketSimulator:
             )
             bids = self._cap_bids_by_wealth(bids)
             trades, payments, unmet = self.clearing.clear(self.graph, supply, bids, self.prices)
+            effective_limits = effective_budget_limits(self.budget_limits, self.wealths)
+            trades, payments = self._cap_trades_and_payments_by_budget(trades, payments, effective_limits)
+            slack = budget_slacks(self.graph, payments, effective_limits, payments_are_values=True)
+            spend = budget_spending(self.graph, payments, payments_are_values=True)
             profits = self._apply_payments(payments)
             next_state = self._state_from_trades(trades)
             self.prices = self.price_update.update(self.graph, self.prices, supply, bids, trades)
@@ -96,7 +110,16 @@ class DecentralizedMarketSimulator:
                 {
                     "supply": {node: value.copy() for node, value in supply.items()},
                     "payments": payments,
-                    "constraint_violations": market_constraint_violations(self.graph, trades, supply, self.wealths),
+                    "budget_spend": spend,
+                    "budget_slack": slack,
+                    "constraint_violations": market_constraint_violations(
+                        self.graph,
+                        trades,
+                        supply,
+                        self.wealths,
+                        payments=payments,
+                        budget_limits=effective_limits,
+                    ),
                     "trade_volume": float(sum(np.sum(flow) for flow in trades.values())),
                     "unmet_demand_norm": float(np.linalg.norm(np.concatenate([value for value in unmet.values()])) if unmet else 0.0),
                 }
@@ -152,17 +175,34 @@ class DecentralizedMarketSimulator:
 
     def _cap_bids_by_wealth(self, bids):
         capped = {edge: value.copy() for edge, value in bids.items()}
-        spent = {agent: 0.0 for agent in self.agents}
-        edge_items = list(capped.items())
-        for edge_id, bid in edge_items:
-            buyer = self.graph.nodes[edge_id[1]].owner or edge_id[1]
-            available = max(self.wealths.get(buyer, 0.0) - spent.get(buyer, 0.0), 0.0)
-            total = float(np.sum(bid))
-            if total > available and total > 0:
-                capped[edge_id] = bid * (available / total)
-                total = available
-            spent[buyer] = spent.get(buyer, 0.0) + total
+        limits = effective_budget_limits(self.budget_limits, self.wealths)
+        spending = budget_spending(self.graph, capped, payments_are_values=True)
+        for buyer, total in spending.items():
+            limit = limits.get(buyer, self.wealths.get(buyer, 0.0))
+            if total <= limit or total <= 0:
+                continue
+            scale = max(float(limit), 0.0) / total
+            for edge in self.graph.edges:
+                edge_buyer = self.graph.nodes[edge.target].owner or edge.target
+                if edge_buyer == buyer:
+                    capped[edge.id] = capped[edge.id] * scale
         return capped
+
+    def _cap_trades_and_payments_by_budget(self, trades, payments, limits):
+        capped_trades = {edge: value.copy() for edge, value in trades.items()}
+        capped_payments = {edge: value.copy() for edge, value in payments.items()}
+        spending = budget_spending(self.graph, capped_payments, payments_are_values=True)
+        for buyer, total in spending.items():
+            limit = limits.get(buyer)
+            if limit is None or total <= limit or total <= 0:
+                continue
+            scale = max(float(limit), 0.0) / total
+            for edge in self.graph.edges:
+                edge_buyer = self.graph.nodes[edge.target].owner or edge.target
+                if edge_buyer == buyer:
+                    capped_trades[edge.id] = capped_trades[edge.id] * scale
+                    capped_payments[edge.id] = capped_payments[edge.id] * scale
+        return capped_trades, capped_payments
 
     def _apply_payments(self, payments):
         profits = {agent: 0.0 for agent in self.agents}
@@ -179,10 +219,7 @@ class DecentralizedMarketSimulator:
         return profits
 
     def _attach_agent_ownership(self) -> None:
-        for agent_id, agent in self.agents.items():
-            for node_id in agent.owned_nodes:
-                if node_id in self.graph.nodes:
-                    self.graph.nodes[node_id].owner = agent_id
+        attach_agent_ownership(self.graph, self.agents)
 
 
 def normalize_agents(agents) -> dict[str, Agent]:
@@ -214,7 +251,7 @@ def normalize_node_vectors(graph: EconomyGraph, values, *, default: float):
     return out
 
 
-def market_constraint_violations(graph, trades, supply, wealths) -> list[str]:
+def market_constraint_violations(graph, trades, supply, wealths, *, payments=None, budget_limits=None) -> list[str]:
     violations = []
     for edge in graph.edges:
         flow = trades[edge.id]
@@ -229,4 +266,10 @@ def market_constraint_violations(graph, trades, supply, wealths) -> list[str]:
     for agent, wealth in wealths.items():
         if wealth < -1e-9:
             violations.append(f"negative wealth for {agent}")
+    if payments is not None and budget_limits:
+        violations.extend(
+            budget_constraint_violations(
+                budget_slacks(graph, payments, budget_limits, payments_are_values=True)
+            )
+        )
     return violations
