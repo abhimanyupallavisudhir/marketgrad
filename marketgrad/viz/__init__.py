@@ -5,6 +5,7 @@ from .comparison import (
     compare_prices_to_adjoints,
     compare_wealth_vs_utility,
     compare_welfare,
+    plot_planner_market_comparison,
 )
 from .graph import plot_adjoint_graph, plot_goods_flow, plot_graph, plot_price_graph, plot_utility_graph
 from .histories import (
@@ -19,7 +20,9 @@ from .histories import (
     plot_gradient_norms,
     plot_inventory_levels,
     plot_marginal_values,
+    plot_market_dashboard,
     plot_node_input_output,
+    plot_planner_dashboard,
     plot_prices,
     plot_profit_by_node,
     plot_share_entropy,
@@ -56,7 +59,10 @@ __all__ = [
     "plot_graph",
     "plot_inventory_levels",
     "plot_marginal_values",
+    "plot_market_dashboard",
     "plot_node_input_output",
+    "plot_planner_dashboard",
+    "plot_planner_market_comparison",
     "plot_price_graph",
     "plot_prices",
     "plot_profit_by_node",
