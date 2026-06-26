@@ -44,3 +44,13 @@ include = ["marketgrad*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[dependency-groups]
+notebook = [
+    "ipykernel>=7.3.0",
+    "ipython>=8.39.0",
+    "jupytext>=1.19.3",
+    "matplotlib>=3.10.9",
+    "nbconvert>=7.17.1",
+    "networkx>=3.4.2",
+]
