@@ -6,7 +6,9 @@ functions, shares-based welfare optimization, cyclic fixed-point and adjoint
 solvers, simple decentralized market dynamics, primal-dual optimization
 scaffolding, diagnostics, visualizations, examples, and tests.
 
-The implementation follows `SPEC.md` and starts with the minimal viable product:
+The implementation follows `SPEC.md`. Mathematical results (theorems, proofs,
+and their numerically verified identities) are maintained in `THEORY.md`.
+The implementation starts with the minimal viable product:
 planner optimization for DAGs, cyclic equilibrium solves, finite-difference
 checks, market-simulation invariants, and basic plotting helpers.
 
