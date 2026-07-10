@@ -7,8 +7,9 @@ solvers, simple decentralized market dynamics, primal-dual optimization
 scaffolding, diagnostics, visualizations, examples, and tests.
 
 The implementation follows `SPEC.md`. Mathematical results (theorems, proofs,
-and their numerically verified identities) are maintained in `THEORY.md`.
-The implementation starts with the minimal viable product:
+and their numerically verified identities) are maintained in `THEORY.md`, with
+a companion exposition of attention and its duality with market routing in
+`ATTENTION.md`. The implementation starts with the minimal viable product:
 planner optimization for DAGs, cyclic equilibrium solves, finite-difference
 checks, market-simulation invariants, and basic plotting helpers.
 
