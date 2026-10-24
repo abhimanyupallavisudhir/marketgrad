@@ -1,0 +1,2102 @@
+[
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/.gitignore",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/.gitignore",
+    "sha256": "976e972bb345803ca6a5be74da83bd99156a3e206fbbff28f1e36c5fbdb3ecf0",
+    "bytes": 70
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/ATTENTION.md",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/ATTENTION.md",
+    "sha256": "da22c06c34dc3980390970491513b247957d9ff458d933e03d88dbc4e4418270",
+    "bytes": 12665
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/README.md",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/README.md",
+    "sha256": "fbbdf766c5d80668f54722497cfe69a490bbafeb2ddad56478f16fa96221d6a6",
+    "bytes": 1293
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/SPEC.md",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/SPEC.md",
+    "sha256": "cdf22f39616cbf1b5d8a7d5d3166637a5b44350b212cf11da18c1db7cf402e7c",
+    "bytes": 43558
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/THEORY.md",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/THEORY.md",
+    "sha256": "0da2c3f2310d46da1957987b2e79872e0a89231e298b9d75157d56b905a462be",
+    "bytes": 39722
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/THEORY_HUMAN_EDITED.md",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/THEORY_HUMAN_EDITED.md",
+    "sha256": "08d83e1e49489eb5f044221526984d935ceeedd01eb8731dddae364bce9685d9",
+    "bytes": 25901
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/THOUGHTS.md",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/THOUGHTS.md",
+    "sha256": "8380b44aa016e11ac494b753b23f85e2f114928ac52de4180544e533e20be7c8",
+    "bytes": 13243
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/_visualization.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/_visualization.py",
+    "sha256": "a1542643dbafbd939f80bde15769899859cae79ff72061125310101e05b11741",
+    "bytes": 455
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/cyclic_economy/cycle_flow_b.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/cyclic_economy/cycle_flow_b.png",
+    "sha256": "b5e190449052d7d9374771024833f939de72ff794939f23e64bbe9905936cb35",
+    "bytes": 41957
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/cyclic_economy/equilibrium_dashboard_a.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/cyclic_economy/equilibrium_dashboard_a.png",
+    "sha256": "b1479e14a1358933c212d8a20c322bca55a7bf904034e2a076f7d82d238f3886",
+    "bytes": 139579
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/cyclic_economy/fixed_point_residual.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/cyclic_economy/fixed_point_residual.png",
+    "sha256": "989827564f3e0371d244b3af9c9ae4a48e225eec86e9eb5f72e2437882145836",
+    "bytes": 28351
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/decentralized_market/aggregate_bids.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/decentralized_market/aggregate_bids.png",
+    "sha256": "0d29dedf0cfeec1f31decbcad9e9a1c034832a41003d6c295222249f86ced8be",
+    "bytes": 37941
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/decentralized_market/inventories.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/decentralized_market/inventories.png",
+    "sha256": "5ae61e8dcea1266ec3d071b4bf0c2bbf4c590bfacd5072b4430ec0236dea2eb8",
+    "bytes": 34205
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/decentralized_market/market_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/decentralized_market/market_dashboard.png",
+    "sha256": "405c1eb30b31e046072ffa85e88d601cbafe6e74711af0d1012a9457c36d8c1d",
+    "bytes": 250046
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/decentralized_market/wealth_distribution.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/decentralized_market/wealth_distribution.png",
+    "sha256": "d8298958bb2f4f32b35bdea745c8d149b007072e9daf90231e52e2997e2d3315",
+    "bytes": 37559
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/planner_vs_market/planner_market_comparison.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/planner_vs_market/planner_market_comparison.png",
+    "sha256": "6aee3f84640fea1e86b2d70c5680bf20c7828695ef9a56ad028ced558ce957cf",
+    "bytes": 167137
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/planner_vs_market/wealth_vs_utility.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/planner_vs_market/wealth_vs_utility.png",
+    "sha256": "bfda3f3e0faece9f8b59a4d1ede1cb598091adb4ff06ce88456956cb4d83d267",
+    "bytes": 33563
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/planner_vs_market/welfare_comparison.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/planner_vs_market/welfare_comparison.png",
+    "sha256": "4c588cd2a5827fa36d0076d2fba82beac2837e638538600ccc84aa1fe068bf3a",
+    "bytes": 50836
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/production_chain/mine_adjoint.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/production_chain/mine_adjoint.png",
+    "sha256": "d08347182a2b257295c2b68c523316fc28d93e2996f3bbc2643f5bfda06cd151",
+    "bytes": 28917
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/production_chain/ore_flow.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/production_chain/ore_flow.png",
+    "sha256": "8aed91c66ebfb3374b1895c0825883b1d68384c4e24112260dcf87c688018fc2",
+    "bytes": 51152
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/production_chain/planner_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/production_chain/planner_dashboard.png",
+    "sha256": "a4b44930114fad1243a8169446c47bb5e72460c4ada8092e3f8ac7711eee69d3",
+    "bytes": 188172
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/simple_split/network.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/simple_split/network.png",
+    "sha256": "32bed42a252120cad7b415075c044b6438c4de4bb553612aa570a3f538e8bec9",
+    "bytes": 38402
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/simple_split/planner_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/simple_split/planner_dashboard.png",
+    "sha256": "5fafffa80be0b3744cf041c714560a6a690b292562e9a0b4166e97e7ca45db6f",
+    "bytes": 250141
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/artifacts/simple_split/routing_shares.png",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/artifacts/simple_split/routing_shares.png",
+    "sha256": "b13115270b3ac7b25279681bcd1970a00a8bac4d051b061a7ed97bae3c003538",
+    "bytes": 51898
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/cyclic_economy.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/cyclic_economy.py",
+    "sha256": "1349478934aa15d895ddce5556c8c11a414758738f4e62672ee344e8ab741883",
+    "bytes": 1009
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/decentralized_market.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/decentralized_market.py",
+    "sha256": "0f1aa6581274ccca58b2809483a160484db6fdf4a9faa76f4b04043b2e06558f",
+    "bytes": 1050
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/planner_vs_market.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/planner_vs_market.py",
+    "sha256": "a515b32ba96dcfaf07fe56e79c7ba157a46ebc895b629729cf10fe6993f5006b",
+    "bytes": 1071
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/production_chain.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/production_chain.py",
+    "sha256": "4176cf4626faa4ebfdfe7e3ed7d669f96f2d1aafc1d31601c2a72ee5245bc95f",
+    "bytes": 1164
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/simple_split.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/simple_split.py",
+    "sha256": "deaf138d48bb20a797710253000b94c29f793ff9e07f287d51e6fc3bd6f0bf0f",
+    "bytes": 1210
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/visual_explorations.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/visual_explorations.ipynb",
+    "sha256": "5c1c32de2fa8fc086c07b4e246d0e65c5930f81ab2ef0df5ef08c6e967e225d6",
+    "bytes": 2607054
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/visual_explorations.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/visual_explorations.py",
+    "sha256": "9212666e5ba55524d0f57f9ec12240205c876e203feac3e052c6ef1547cfde18",
+    "bytes": 37981
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/examples/worker_leisure.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/examples/worker_leisure.py",
+    "sha256": "ef0540c79b1a710a6b5dacd0866a79cf08e6fa6a0b20332613335e9dcf3a7b7b",
+    "bytes": 580
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/__init__.py",
+    "sha256": "b327ea9fecb5382176a203d7864f2b2b59ecbee5644f0e1e97b61390d00afa12",
+    "bytes": 3146
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/__init__.py",
+    "sha256": "51365de051879a87a7b03f6e969165e3072234aaadfa189a4e557b076d8fd04f",
+    "bytes": 1154
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/admm.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/admm.py",
+    "sha256": "a2ca92fde0cf8d8cca20dfc439cd96f5ffc59999649c64eb0cba0efd78d434f5",
+    "bytes": 18247
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/augmented_lagrangian.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/augmented_lagrangian.py",
+    "sha256": "e595cb7fcab57eda05d2a2dda31f53cd824d9fa2b175ccc6dca22fd782615fe5",
+    "bytes": 11017
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/decentralized.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/decentralized.py",
+    "sha256": "a046272c64131fef4f599a80e348d8652141bc43e623cd4f45122ec9a9652479",
+    "bytes": 21454
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/logits.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/logits.py",
+    "sha256": "711b8bfa85e26db2de5ffbe985762bf97c54f69233ff1ce130749d2847b95fd3",
+    "bytes": 2416
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/mirror.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/mirror.py",
+    "sha256": "5352595ce342bf86e11209ce3e7e0afae898c6ccd09cd5f3df53a4aae0af2301",
+    "bytes": 1967
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/primal_dual.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/primal_dual.py",
+    "sha256": "f5a16d9693cd578c079a77cf0d569c74f275f789925d2a0ecc2c740852271cbc",
+    "bytes": 29020
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/projected.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/projected.py",
+    "sha256": "71bf5a830fe3d655cc3cd7d2f94c9e995a8d089fc5dd80c7b570e92efece8c8a",
+    "bytes": 1660
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/algorithms/shares.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/algorithms/shares.py",
+    "sha256": "60026512c0cf7ba0a5a02f6474455d84bb6d6f482c206e3a2c9933a443d06794",
+    "bytes": 14992
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/__init__.py",
+    "sha256": "40fc496eff2063142de1f3838d7c36dc208bcf8f7070e3ce541255564fbc5ffc",
+    "bytes": 812
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/agents.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/agents.py",
+    "sha256": "09fae1c85d9e281ec752a525607ec2074539c2ec83cf2815c1629fb53c25db7a",
+    "bytes": 499
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/budget.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/budget.py",
+    "sha256": "e747f497b6f845c79819e268424c7c7c972470c55efac41f7b8bdafe5f25ecdb",
+    "bytes": 4160
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/edge.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/edge.py",
+    "sha256": "c336028cec2abcb9f506fa59597fc3bc0b51c8963612952e6a29bc5893dda6ce",
+    "bytes": 469
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/goods.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/goods.py",
+    "sha256": "73e33da91d93789cc0596ec281ad4c4f41c6642165d9b627842c764872199fd9",
+    "bytes": 2560
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/graph.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/graph.py",
+    "sha256": "7eae2a9237bc07a74626c6a1266d475d8ea63b58dba576b26ed1e4d61a3e2c53",
+    "bytes": 6974
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/node.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/node.py",
+    "sha256": "3ec9e702d8c30fe91ab92f85b84348ce3297bb173605472c8482fa83a66afe0a",
+    "bytes": 2252
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/state.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/state.py",
+    "sha256": "f0085dcbb71394474a3f3b6f20949a2cb7840e570c6623ee01030154b55a2c93",
+    "bytes": 714
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/core/types.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/core/types.py",
+    "sha256": "5a8bab19cdfe16d21521b11905793778c6bde2638fbe1d07d2308e1450f85935",
+    "bytes": 659
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/__init__.py",
+    "sha256": "493698fc1e2536106b2af5a939d082151928301e8e7a1c4ce587571039e33288",
+    "bytes": 889
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/comparison.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/comparison.py",
+    "sha256": "72f27bb3f22aabc166a3a95b6d87fe964811c3ce0d863d4220e1789649268290",
+    "bytes": 903
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/equilibrium.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/equilibrium.py",
+    "sha256": "7f8a29f5fd713b5a331f67a06cfb016021d7589d8df3db9e6df67a8080530333",
+    "bytes": 282
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/gradients.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/gradients.py",
+    "sha256": "00e60c9f473dbe1800b55e4122d49512584c5dedbfbd86e649665c78e0cb3f0d",
+    "bytes": 4412
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/inequality.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/inequality.py",
+    "sha256": "1a97ec20850c787b2ecd4a29b5093b4a990bdbf2ab69af0648923052b819773e",
+    "bytes": 425
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/residuals.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/residuals.py",
+    "sha256": "f4492d4de367602efa9a181b24fb04c8e60890f8544cd848f8a54cb232524a95",
+    "bytes": 619
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/stability.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/stability.py",
+    "sha256": "1fa2592c8e1794a6b2d301d2dbb87e2cf367cb06b8c27bc1a038d30fd7ce25a8",
+    "bytes": 1278
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/diagnostics/welfare.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/diagnostics/welfare.py",
+    "sha256": "8b101c825acc06a2080a117e15868ab4f9a3f7d102771e4e6e012c1a2e820e9e",
+    "bytes": 320
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/functions/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/functions/__init__.py",
+    "sha256": "36a253ebc0600a917318f09928ba817c60fa508b79c08784dae959f085748dc9",
+    "bytes": 1144
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/functions/autodiff.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/functions/autodiff.py",
+    "sha256": "27250ccfa48b4dafe49fe72a5b0e7cb39ba98b2d8f7536900e37ce55a7e308d2",
+    "bytes": 8784
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/functions/production.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/functions/production.py",
+    "sha256": "2899c368ec330387aac46df61f9b1a6a412b02fa693b081e85f08e3a9b46a904",
+    "bytes": 7513
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/functions/utility.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/functions/utility.py",
+    "sha256": "66e6c73f4044792d6c3c2c9b6f4eb408a3703408b912475daec8b7adbf696cfe",
+    "bytes": 8426
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/market/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/market/__init__.py",
+    "sha256": "d4a28084da7c46f6df569a8cc7255d43df912a44e1d29747ba29e867f98718ac",
+    "bytes": 1573
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/market/bids.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/market/bids.py",
+    "sha256": "56d88827bd0eb9c760e8ab0172c2dfaa6334a0d5171048e69ffe26a4a3850093",
+    "bytes": 9487
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/market/clearing.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/market/clearing.py",
+    "sha256": "e37c4112041768e6d7b3a82ca1815036371d9bf1ff58c38ddb1fc89b2972fb0b",
+    "bytes": 7040
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/market/inventory.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/market/inventory.py",
+    "sha256": "8facac8be65bcd1a574e1ad3b196019ed0eaed50a5af00af3207b27429414d93",
+    "bytes": 345
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/market/policies.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/market/policies.py",
+    "sha256": "932288a082ffee253567590c3277a7f39302c0740b0c34af1485e5d5d306bdb7",
+    "bytes": 1346
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/market/pricing.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/market/pricing.py",
+    "sha256": "1826688f09c5116f2b6f9286489a94ed11778f9e4cf830792c4317ba36ae2489",
+    "bytes": 1839
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/market/wealth.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/market/wealth.py",
+    "sha256": "ab5910bab433090c4c4b5e7da7cccfccde7cec437815514572f9268a6dda0084",
+    "bytes": 358
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/solvers/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/solvers/__init__.py",
+    "sha256": "dd1b6c71af4ea481a568e90c07e1e6da575e5de53db4f2c957b4e00590e1c292",
+    "bytes": 858
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/solvers/adjoint.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/solvers/adjoint.py",
+    "sha256": "c75cf785dd7aedb3d410157985a3477b1dda9ffe13580541547351d1aafb4d79",
+    "bytes": 6158
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/solvers/dag.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/solvers/dag.py",
+    "sha256": "4508c67de7bf50619af06271edf32e508812d1c163a327c1d9314c0022e62998",
+    "bytes": 4678
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/solvers/fixed_point.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/solvers/fixed_point.py",
+    "sha256": "b3ef1e8a4229194cc53458423ba89d82081ec0143c43d89f4202ec8ba2ff147f",
+    "bytes": 11743
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/solvers/linear.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/solvers/linear.py",
+    "sha256": "edae2f4566895bd8481b993aa05b1f35a82c8237c40144bb8d77d1b1c17fc942",
+    "bytes": 7831
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/solvers/scc.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/solvers/scc.py",
+    "sha256": "d645e1f73cf4b3e3c605193054d610650972a64b1878a81217f00df4099766c9",
+    "bytes": 15505
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/viz/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/viz/__init__.py",
+    "sha256": "72ee51e4e22d24b2476911d6250366a218866ce08835c695cda298d3e9d3ded0",
+    "bytes": 2118
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/viz/animation.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/viz/animation.py",
+    "sha256": "eeaa51ef8b675d596cdc40d75d22c31dbbb709374a7e7fa3e2a66720c9dad5ff",
+    "bytes": 3269
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/viz/comparison.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/viz/comparison.py",
+    "sha256": "2395feba616f91d237f8283da6d56fddb74f9ff6cb7c4924cddf16a074426ef0",
+    "bytes": 4739
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/viz/graph.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/viz/graph.py",
+    "sha256": "733e6c0f27842dd265e3ce7b4015beda238ef5084d3b99a3f656c6d9a2d93833",
+    "bytes": 11782
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/marketgrad/viz/histories.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/marketgrad/viz/histories.py",
+    "sha256": "1c6d7a990862f938028d8223ceda820e6a38e2e32089040fce8ce06aaa792de8",
+    "bytes": 12650
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/pyproject.toml",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/pyproject.toml",
+    "sha256": "7874277b3ff376f0f14dd1f9338ab08d50026dca8c7f62607ea5eddd50e45bb1",
+    "bytes": 944
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/__init__.py",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "bytes": 1
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_admm.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_admm.py",
+    "sha256": "8fc42cb4e0e92dccce4c1047fcbf78afa438086fca71deae22d65f2512b811e7",
+    "bytes": 2934
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_augmented_lagrangian.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_augmented_lagrangian.py",
+    "sha256": "3a99ebb9a1116f7916fc5d05d443fa81e8e098b61640ec32d743a5ea74100cfa",
+    "bytes": 2727
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_bid_policies.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_bid_policies.py",
+    "sha256": "d49e177ede928899e73a877a38bf8a285b95d983478dcbdc4d91be1b9489718a",
+    "bytes": 5165
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_budget_constraints.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_budget_constraints.py",
+    "sha256": "96483792e65cf83f58277c2aa132e509e0f47cc0be27efe1a93e33465264ca03",
+    "bytes": 3969
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_cyclic_fixed_point.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_cyclic_fixed_point.py",
+    "sha256": "cd887525d32ac4863abcef89f297ad6298bbd24f4168810bf7d5e8b7493b7261",
+    "bytes": 1668
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_dag_backprop.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_dag_backprop.py",
+    "sha256": "997ed76942e170808e52a9b24d55532074836af33bb5f2efdca71d3b50bd406b",
+    "bytes": 1519
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_decentralized_schedules.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_decentralized_schedules.py",
+    "sha256": "eecb286cdad50cfaa40fb7d5bda3c5e7d012cbf5ef36ab5c782bf1b14a300c64",
+    "bytes": 2911
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_hybrid_scc_solver.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_hybrid_scc_solver.py",
+    "sha256": "0c9e6e7092d5241a4b0cc35708c091ad6314f27f13ec3665fc3c5f25a75c9bd1",
+    "bytes": 4215
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_iterative_solvers.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_iterative_solvers.py",
+    "sha256": "9a1d493cbd84975e1ccb26e822ac3000ee220e8f1d97d7d102f9791d43b4f473",
+    "bytes": 2118
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_jax_backend.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_jax_backend.py",
+    "sha256": "58b64ef10fa2a56beeceabf14c3edf3690de326f1c69d439454aec7512647942",
+    "bytes": 4262
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_market_clearing.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_market_clearing.py",
+    "sha256": "18e84453d1f855cf201eb51d7919934cb8418380b9c2b59d9ec2558e4b5bdbe3",
+    "bytes": 2524
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_market_invariants.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_market_invariants.py",
+    "sha256": "0eb1d02754c72a8c0422907d6cf5e1c0cc2df6b55e8979fded20551acc485a68",
+    "bytes": 1071
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_primal_dual.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_primal_dual.py",
+    "sha256": "6abedd695bc5a22b8207488c6dcdc2f9249b1eded0d86523149921be83c792b8",
+    "bytes": 2730
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_replicator_identities.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_replicator_identities.py",
+    "sha256": "cde97f82ffc6fe8be9dd4918cdd97e0888b7b0cb89b262901a409a75923237b5",
+    "bytes": 7823
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_share_updates.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_share_updates.py",
+    "sha256": "fb20fb5c1d4c045f32a0eea8b55ffcd59caee9921e091bc6ceba79d70812e049",
+    "bytes": 1235
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_simple_split.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_simple_split.py",
+    "sha256": "05bb757268611d8827a7a1119f04ed5a7e4b5f5cb1bb919b628b463769f5e323",
+    "bytes": 1275
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_torch_backend.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_torch_backend.py",
+    "sha256": "0d04ef4ace66f49a05a521878a4f35c97a5e7d242a297d0b8afd2ed07e922777",
+    "bytes": 2597
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/tests/test_visualizations.py",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/tests/test_visualizations.py",
+    "sha256": "57bfa4a6b6fa2b531076948cc6a453b88bb553a870d34fdb7e9528ffd9119a92",
+    "bytes": 5256
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/human-edited/uv.lock",
+    "archive_path": "gdrive-archives/2026-10-24/human-edited/uv.lock",
+    "sha256": "1ca59a537c0d9c97742f8ae59b40ca9df857eb2a34064441c943908484272d78",
+    "bytes": 535889
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/.gitignore",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/.gitignore",
+    "sha256": "976e972bb345803ca6a5be74da83bd99156a3e206fbbff28f1e36c5fbdb3ecf0",
+    "bytes": 70
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/README.md",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/README.md",
+    "sha256": "1b8ec52b214caa8d7b1e2e923626302582244572115556d4a667071e6f2d8199",
+    "bytes": 1393
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/SPEC.md",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/SPEC.md",
+    "sha256": "cdf22f39616cbf1b5d8a7d5d3166637a5b44350b212cf11da18c1db7cf402e7c",
+    "bytes": 43558
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/_visualization.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/_visualization.py",
+    "sha256": "a1542643dbafbd939f80bde15769899859cae79ff72061125310101e05b11741",
+    "bytes": 455
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/cyclic_economy/cycle_flow_b.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/cyclic_economy/cycle_flow_b.png",
+    "sha256": "b5e190449052d7d9374771024833f939de72ff794939f23e64bbe9905936cb35",
+    "bytes": 41957
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/cyclic_economy/equilibrium_dashboard_a.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/cyclic_economy/equilibrium_dashboard_a.png",
+    "sha256": "b1479e14a1358933c212d8a20c322bca55a7bf904034e2a076f7d82d238f3886",
+    "bytes": 139579
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/cyclic_economy/fixed_point_residual.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/cyclic_economy/fixed_point_residual.png",
+    "sha256": "989827564f3e0371d244b3af9c9ae4a48e225eec86e9eb5f72e2437882145836",
+    "bytes": 28351
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/decentralized_market/aggregate_bids.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/decentralized_market/aggregate_bids.png",
+    "sha256": "0d29dedf0cfeec1f31decbcad9e9a1c034832a41003d6c295222249f86ced8be",
+    "bytes": 37941
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/decentralized_market/inventories.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/decentralized_market/inventories.png",
+    "sha256": "5ae61e8dcea1266ec3d071b4bf0c2bbf4c590bfacd5072b4430ec0236dea2eb8",
+    "bytes": 34205
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/decentralized_market/market_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/decentralized_market/market_dashboard.png",
+    "sha256": "405c1eb30b31e046072ffa85e88d601cbafe6e74711af0d1012a9457c36d8c1d",
+    "bytes": 250046
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/decentralized_market/wealth_distribution.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/decentralized_market/wealth_distribution.png",
+    "sha256": "d8298958bb2f4f32b35bdea745c8d149b007072e9daf90231e52e2997e2d3315",
+    "bytes": 37559
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/planner_vs_market/planner_market_comparison.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/planner_vs_market/planner_market_comparison.png",
+    "sha256": "6aee3f84640fea1e86b2d70c5680bf20c7828695ef9a56ad028ced558ce957cf",
+    "bytes": 167137
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/planner_vs_market/wealth_vs_utility.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/planner_vs_market/wealth_vs_utility.png",
+    "sha256": "bfda3f3e0faece9f8b59a4d1ede1cb598091adb4ff06ce88456956cb4d83d267",
+    "bytes": 33563
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/planner_vs_market/welfare_comparison.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/planner_vs_market/welfare_comparison.png",
+    "sha256": "4c588cd2a5827fa36d0076d2fba82beac2837e638538600ccc84aa1fe068bf3a",
+    "bytes": 50836
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/production_chain/mine_adjoint.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/production_chain/mine_adjoint.png",
+    "sha256": "d08347182a2b257295c2b68c523316fc28d93e2996f3bbc2643f5bfda06cd151",
+    "bytes": 28917
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/production_chain/ore_flow.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/production_chain/ore_flow.png",
+    "sha256": "8aed91c66ebfb3374b1895c0825883b1d68384c4e24112260dcf87c688018fc2",
+    "bytes": 51152
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/production_chain/planner_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/production_chain/planner_dashboard.png",
+    "sha256": "a4b44930114fad1243a8169446c47bb5e72460c4ada8092e3f8ac7711eee69d3",
+    "bytes": 188172
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/simple_split/network.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/simple_split/network.png",
+    "sha256": "32bed42a252120cad7b415075c044b6438c4de4bb553612aa570a3f538e8bec9",
+    "bytes": 38402
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/simple_split/planner_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/simple_split/planner_dashboard.png",
+    "sha256": "5fafffa80be0b3744cf041c714560a6a690b292562e9a0b4166e97e7ca45db6f",
+    "bytes": 250141
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/artifacts/simple_split/routing_shares.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/artifacts/simple_split/routing_shares.png",
+    "sha256": "b13115270b3ac7b25279681bcd1970a00a8bac4d051b061a7ed97bae3c003538",
+    "bytes": 51898
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/cyclic_economy.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/cyclic_economy.py",
+    "sha256": "1349478934aa15d895ddce5556c8c11a414758738f4e62672ee344e8ab741883",
+    "bytes": 1009
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/decentralized_market.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/decentralized_market.py",
+    "sha256": "0f1aa6581274ccca58b2809483a160484db6fdf4a9faa76f4b04043b2e06558f",
+    "bytes": 1050
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/planner_vs_market.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/planner_vs_market.py",
+    "sha256": "a515b32ba96dcfaf07fe56e79c7ba157a46ebc895b629729cf10fe6993f5006b",
+    "bytes": 1071
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/production_chain.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/production_chain.py",
+    "sha256": "4176cf4626faa4ebfdfe7e3ed7d669f96f2d1aafc1d31601c2a72ee5245bc95f",
+    "bytes": 1164
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/simple_split.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/simple_split.py",
+    "sha256": "deaf138d48bb20a797710253000b94c29f793ff9e07f287d51e6fc3bd6f0bf0f",
+    "bytes": 1210
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/examples/worker_leisure.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/examples/worker_leisure.py",
+    "sha256": "ef0540c79b1a710a6b5dacd0866a79cf08e6fa6a0b20332613335e9dcf3a7b7b",
+    "bytes": 580
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/__init__.py",
+    "sha256": "b327ea9fecb5382176a203d7864f2b2b59ecbee5644f0e1e97b61390d00afa12",
+    "bytes": 3146
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/__init__.py",
+    "sha256": "51365de051879a87a7b03f6e969165e3072234aaadfa189a4e557b076d8fd04f",
+    "bytes": 1154
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/admm.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/admm.py",
+    "sha256": "a2ca92fde0cf8d8cca20dfc439cd96f5ffc59999649c64eb0cba0efd78d434f5",
+    "bytes": 18247
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/augmented_lagrangian.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/augmented_lagrangian.py",
+    "sha256": "e595cb7fcab57eda05d2a2dda31f53cd824d9fa2b175ccc6dca22fd782615fe5",
+    "bytes": 11017
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/decentralized.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/decentralized.py",
+    "sha256": "a046272c64131fef4f599a80e348d8652141bc43e623cd4f45122ec9a9652479",
+    "bytes": 21454
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/logits.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/logits.py",
+    "sha256": "711b8bfa85e26db2de5ffbe985762bf97c54f69233ff1ce130749d2847b95fd3",
+    "bytes": 2416
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/mirror.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/mirror.py",
+    "sha256": "5352595ce342bf86e11209ce3e7e0afae898c6ccd09cd5f3df53a4aae0af2301",
+    "bytes": 1967
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/primal_dual.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/primal_dual.py",
+    "sha256": "f5a16d9693cd578c079a77cf0d569c74f275f789925d2a0ecc2c740852271cbc",
+    "bytes": 29020
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/projected.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/projected.py",
+    "sha256": "71bf5a830fe3d655cc3cd7d2f94c9e995a8d089fc5dd80c7b570e92efece8c8a",
+    "bytes": 1660
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/algorithms/shares.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/algorithms/shares.py",
+    "sha256": "60026512c0cf7ba0a5a02f6474455d84bb6d6f482c206e3a2c9933a443d06794",
+    "bytes": 14992
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/__init__.py",
+    "sha256": "40fc496eff2063142de1f3838d7c36dc208bcf8f7070e3ce541255564fbc5ffc",
+    "bytes": 812
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/agents.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/agents.py",
+    "sha256": "09fae1c85d9e281ec752a525607ec2074539c2ec83cf2815c1629fb53c25db7a",
+    "bytes": 499
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/budget.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/budget.py",
+    "sha256": "e747f497b6f845c79819e268424c7c7c972470c55efac41f7b8bdafe5f25ecdb",
+    "bytes": 4160
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/edge.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/edge.py",
+    "sha256": "c336028cec2abcb9f506fa59597fc3bc0b51c8963612952e6a29bc5893dda6ce",
+    "bytes": 469
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/goods.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/goods.py",
+    "sha256": "73e33da91d93789cc0596ec281ad4c4f41c6642165d9b627842c764872199fd9",
+    "bytes": 2560
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/graph.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/graph.py",
+    "sha256": "7eae2a9237bc07a74626c6a1266d475d8ea63b58dba576b26ed1e4d61a3e2c53",
+    "bytes": 6974
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/node.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/node.py",
+    "sha256": "3ec9e702d8c30fe91ab92f85b84348ce3297bb173605472c8482fa83a66afe0a",
+    "bytes": 2252
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/state.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/state.py",
+    "sha256": "f0085dcbb71394474a3f3b6f20949a2cb7840e570c6623ee01030154b55a2c93",
+    "bytes": 714
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/core/types.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/core/types.py",
+    "sha256": "5a8bab19cdfe16d21521b11905793778c6bde2638fbe1d07d2308e1450f85935",
+    "bytes": 659
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/__init__.py",
+    "sha256": "493698fc1e2536106b2af5a939d082151928301e8e7a1c4ce587571039e33288",
+    "bytes": 889
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/comparison.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/comparison.py",
+    "sha256": "72f27bb3f22aabc166a3a95b6d87fe964811c3ce0d863d4220e1789649268290",
+    "bytes": 903
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/equilibrium.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/equilibrium.py",
+    "sha256": "7f8a29f5fd713b5a331f67a06cfb016021d7589d8df3db9e6df67a8080530333",
+    "bytes": 282
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/gradients.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/gradients.py",
+    "sha256": "00e60c9f473dbe1800b55e4122d49512584c5dedbfbd86e649665c78e0cb3f0d",
+    "bytes": 4412
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/inequality.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/inequality.py",
+    "sha256": "1a97ec20850c787b2ecd4a29b5093b4a990bdbf2ab69af0648923052b819773e",
+    "bytes": 425
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/residuals.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/residuals.py",
+    "sha256": "f4492d4de367602efa9a181b24fb04c8e60890f8544cd848f8a54cb232524a95",
+    "bytes": 619
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/stability.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/stability.py",
+    "sha256": "1fa2592c8e1794a6b2d301d2dbb87e2cf367cb06b8c27bc1a038d30fd7ce25a8",
+    "bytes": 1278
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/diagnostics/welfare.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/diagnostics/welfare.py",
+    "sha256": "8b101c825acc06a2080a117e15868ab4f9a3f7d102771e4e6e012c1a2e820e9e",
+    "bytes": 320
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/functions/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/functions/__init__.py",
+    "sha256": "36a253ebc0600a917318f09928ba817c60fa508b79c08784dae959f085748dc9",
+    "bytes": 1144
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/functions/autodiff.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/functions/autodiff.py",
+    "sha256": "27250ccfa48b4dafe49fe72a5b0e7cb39ba98b2d8f7536900e37ce55a7e308d2",
+    "bytes": 8784
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/functions/production.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/functions/production.py",
+    "sha256": "2899c368ec330387aac46df61f9b1a6a412b02fa693b081e85f08e3a9b46a904",
+    "bytes": 7513
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/functions/utility.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/functions/utility.py",
+    "sha256": "66e6c73f4044792d6c3c2c9b6f4eb408a3703408b912475daec8b7adbf696cfe",
+    "bytes": 8426
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/market/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/market/__init__.py",
+    "sha256": "d4a28084da7c46f6df569a8cc7255d43df912a44e1d29747ba29e867f98718ac",
+    "bytes": 1573
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/market/bids.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/market/bids.py",
+    "sha256": "56d88827bd0eb9c760e8ab0172c2dfaa6334a0d5171048e69ffe26a4a3850093",
+    "bytes": 9487
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/market/clearing.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/market/clearing.py",
+    "sha256": "e37c4112041768e6d7b3a82ca1815036371d9bf1ff58c38ddb1fc89b2972fb0b",
+    "bytes": 7040
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/market/inventory.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/market/inventory.py",
+    "sha256": "8facac8be65bcd1a574e1ad3b196019ed0eaed50a5af00af3207b27429414d93",
+    "bytes": 345
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/market/policies.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/market/policies.py",
+    "sha256": "932288a082ffee253567590c3277a7f39302c0740b0c34af1485e5d5d306bdb7",
+    "bytes": 1346
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/market/pricing.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/market/pricing.py",
+    "sha256": "1826688f09c5116f2b6f9286489a94ed11778f9e4cf830792c4317ba36ae2489",
+    "bytes": 1839
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/market/wealth.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/market/wealth.py",
+    "sha256": "ab5910bab433090c4c4b5e7da7cccfccde7cec437815514572f9268a6dda0084",
+    "bytes": 358
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/solvers/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/solvers/__init__.py",
+    "sha256": "dd1b6c71af4ea481a568e90c07e1e6da575e5de53db4f2c957b4e00590e1c292",
+    "bytes": 858
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/solvers/adjoint.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/solvers/adjoint.py",
+    "sha256": "c75cf785dd7aedb3d410157985a3477b1dda9ffe13580541547351d1aafb4d79",
+    "bytes": 6158
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/solvers/dag.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/solvers/dag.py",
+    "sha256": "4508c67de7bf50619af06271edf32e508812d1c163a327c1d9314c0022e62998",
+    "bytes": 4678
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/solvers/fixed_point.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/solvers/fixed_point.py",
+    "sha256": "b3ef1e8a4229194cc53458423ba89d82081ec0143c43d89f4202ec8ba2ff147f",
+    "bytes": 11743
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/solvers/linear.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/solvers/linear.py",
+    "sha256": "edae2f4566895bd8481b993aa05b1f35a82c8237c40144bb8d77d1b1c17fc942",
+    "bytes": 7831
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/solvers/scc.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/solvers/scc.py",
+    "sha256": "d645e1f73cf4b3e3c605193054d610650972a64b1878a81217f00df4099766c9",
+    "bytes": 15505
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/viz/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/viz/__init__.py",
+    "sha256": "821c17a4d655af39157c776e397e9773c0e14b5e85735ba48db091655c7ef08a",
+    "bytes": 2746
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/viz/animation.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/viz/animation.py",
+    "sha256": "40ec64e8ab5259adcadf9625086d573fd031cd97a79cadb7f87378ead1088fa3",
+    "bytes": 8706
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/viz/comparison.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/viz/comparison.py",
+    "sha256": "2395feba616f91d237f8283da6d56fddb74f9ff6cb7c4924cddf16a074426ef0",
+    "bytes": 4739
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/viz/experiments.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/viz/experiments.py",
+    "sha256": "fcbc5f1b75385c3e8835aa6260a0ba4208ff2188695d96c614657952e291f356",
+    "bytes": 15105
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/viz/graph.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/viz/graph.py",
+    "sha256": "733e6c0f27842dd265e3ce7b4015beda238ef5084d3b99a3f656c6d9a2d93833",
+    "bytes": 11782
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/marketgrad/viz/histories.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/marketgrad/viz/histories.py",
+    "sha256": "1c6d7a990862f938028d8223ceda820e6a38e2e32089040fce8ce06aaa792de8",
+    "bytes": 12650
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/01_split_market_prices_equalize.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/01_split_market_prices_equalize.ipynb",
+    "sha256": "94e582aeb635675d9df42f33dc9ffeb6f16187e2210e197adcc6dadf55a1ca7c",
+    "bytes": 2044415
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/01_split_market_prices_equalize.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/01_split_market_prices_equalize.py",
+    "sha256": "37d7a98ade5e4f737e41420e2a1de0d8bf9212c85c5eef9486a04eb1911bae37",
+    "bytes": 6278
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/02_many_consumers_attention_allocation.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/02_many_consumers_attention_allocation.ipynb",
+    "sha256": "3c7320cbece0cf920f9c16a247e9dfd4d1e321ecc5ab1812106bee5752c6790c",
+    "bytes": 232853
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/02_many_consumers_attention_allocation.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/02_many_consumers_attention_allocation.py",
+    "sha256": "c2976e3c555cbf44f9aeab42cd5fb9e3c9988eee8b6c61a73b1c5d2ed375bd45",
+    "bytes": 6349
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/03_production_chain_backprop_prices.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/03_production_chain_backprop_prices.ipynb",
+    "sha256": "bd670a009cebae15ede8eb454ac8b05042e7d1380cc0c0ec1c992b8a18595c41",
+    "bytes": 160717
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/03_production_chain_backprop_prices.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/03_production_chain_backprop_prices.py",
+    "sha256": "84e43c453f515843486dbb47d1ec6d0eccb9a6884b1c022484c95693398b15e0",
+    "bytes": 6902
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/04_branching_network_competing_uses.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/04_branching_network_competing_uses.ipynb",
+    "sha256": "d752d5da69bf19b17c23a344ac2c672c02cd21f108f965f5e4508e96655e1a06",
+    "bytes": 1605469
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/04_branching_network_competing_uses.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/04_branching_network_competing_uses.py",
+    "sha256": "ca1982cd3e0d90cea71b7d4095a7fa23677a93d23b7a7a22891221135eb082d9",
+    "bytes": 6263
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/05_update_geometry_comparison.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/05_update_geometry_comparison.ipynb",
+    "sha256": "2c43bea1ce9a7416ecb22f0b706fa747d1fdd6c8ee314b96b4a9ac4b05ab3bf3",
+    "bytes": 439040
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/05_update_geometry_comparison.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/05_update_geometry_comparison.py",
+    "sha256": "2cb361c10aa10126bdcd311dd0e2cddb9d69f1a4a1471e0ef22cccee6d57053b",
+    "bytes": 7950
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/06_linear_cycle_stability.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/06_linear_cycle_stability.ipynb",
+    "sha256": "a43b878760b7dd6819bfcb8ec13607e275103bf4dfee29513245aaeda5efe62d",
+    "bytes": 219785
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/06_linear_cycle_stability.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/06_linear_cycle_stability.py",
+    "sha256": "38e2836fad4d0a74b703b34546d1142a5f170aa8e150dac95afbf0e06af4e090",
+    "bytes": 7107
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/07_nonlinear_cycle_basins.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/07_nonlinear_cycle_basins.ipynb",
+    "sha256": "ecb55f306523c120ab5916d360c4adb834c1e2740d968619a28781b701442427",
+    "bytes": 369413
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/07_nonlinear_cycle_basins.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/07_nonlinear_cycle_basins.py",
+    "sha256": "e47066e2f6cd013c02a4b995cef021d582ccade02d586fb68d54b515b3a7bb2a",
+    "bytes": 6662
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/08_cyclic_planner_implicit_backprop.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/08_cyclic_planner_implicit_backprop.ipynb",
+    "sha256": "14f2f119ef308ab03478b664d21e944bbd4c7ffeb77c4c94354b868d0cebcef8",
+    "bytes": 2141561
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/08_cyclic_planner_implicit_backprop.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/08_cyclic_planner_implicit_backprop.py",
+    "sha256": "f2d190a1799eb05c80c0a54dbe5593f6e437d54dbad0a9003c8c09a436fdd61a",
+    "bytes": 8389
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/09_shocks_and_impulse_response.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/09_shocks_and_impulse_response.ipynb",
+    "sha256": "81fbe11559b4d1e400898d3517b4828e75600fc9bbcd7c38a3813713eb69d3ae",
+    "bytes": 374321
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/09_shocks_and_impulse_response.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/09_shocks_and_impulse_response.py",
+    "sha256": "9f40ff7687c4d21cdc426232b5dff0f9932ceb888f94107c3a2a9e04a6e1a96c",
+    "bytes": 11252
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/10_neural_network_exact_analogy.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/10_neural_network_exact_analogy.ipynb",
+    "sha256": "80721867afe19f346a94bf751c98fc323ac287379868a80ce39b7afd783dabf4",
+    "bytes": 168029
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/10_neural_network_exact_analogy.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/10_neural_network_exact_analogy.py",
+    "sha256": "2c84ebe9d6cb9b786326ed53bd04b74693abc94ce65129db9eac6dd3f1fb0aec",
+    "bytes": 8369
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/11_welfare_landscape_and_optimizer_paths.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/11_welfare_landscape_and_optimizer_paths.ipynb",
+    "sha256": "abf74477e0a3a07073fda31296962953c8d4614a5484028b90dd798f0af43fcc",
+    "bytes": 291426
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/11_welfare_landscape_and_optimizer_paths.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/11_welfare_landscape_and_optimizer_paths.py",
+    "sha256": "6be817889587c131e221a7f249e966db4c2dd5f0398acc6289ab103549ddc58f",
+    "bytes": 9660
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/12_bifurcation_and_hysteresis.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/12_bifurcation_and_hysteresis.ipynb",
+    "sha256": "4e0871b05a2244b59984cf3ee75d3572d6ff7471ab6cd64cace4330fb8668d49",
+    "bytes": 272074
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/12_bifurcation_and_hysteresis.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/12_bifurcation_and_hysteresis.py",
+    "sha256": "233c03504d70aad30ff2030e7218774803f452816a943dc21bf0c8015a4393ce",
+    "bytes": 11172
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/README.md",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/README.md",
+    "sha256": "766624374287e4afb44340c5cc5fa668842b832dd7ca9cb02ac44fc2171b140c",
+    "bytes": 2967
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/visual_explorations.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/visual_explorations.ipynb",
+    "sha256": "13c5425c66345548fc2afed2303f26efbebac765e07ffadbc3ae2c08d12e8a4a",
+    "bytes": 8316795
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/notebooks/visual_explorations.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/notebooks/visual_explorations.py",
+    "sha256": "d006385428fb38114962a5a53730f2242c744a5d6ccf9c3cc0d25e10f9dacc23",
+    "bytes": 94924
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/pyproject.toml",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/pyproject.toml",
+    "sha256": "7874277b3ff376f0f14dd1f9338ab08d50026dca8c7f62607ea5eddd50e45bb1",
+    "bytes": 944
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/__init__.py",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "bytes": 1
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_admm.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_admm.py",
+    "sha256": "8fc42cb4e0e92dccce4c1047fcbf78afa438086fca71deae22d65f2512b811e7",
+    "bytes": 2934
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_augmented_lagrangian.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_augmented_lagrangian.py",
+    "sha256": "3a99ebb9a1116f7916fc5d05d443fa81e8e098b61640ec32d743a5ea74100cfa",
+    "bytes": 2727
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_bid_policies.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_bid_policies.py",
+    "sha256": "d49e177ede928899e73a877a38bf8a285b95d983478dcbdc4d91be1b9489718a",
+    "bytes": 5165
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_budget_constraints.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_budget_constraints.py",
+    "sha256": "96483792e65cf83f58277c2aa132e509e0f47cc0be27efe1a93e33465264ca03",
+    "bytes": 3969
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_cyclic_fixed_point.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_cyclic_fixed_point.py",
+    "sha256": "cd887525d32ac4863abcef89f297ad6298bbd24f4168810bf7d5e8b7493b7261",
+    "bytes": 1668
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_dag_backprop.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_dag_backprop.py",
+    "sha256": "997ed76942e170808e52a9b24d55532074836af33bb5f2efdca71d3b50bd406b",
+    "bytes": 1519
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_decentralized_schedules.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_decentralized_schedules.py",
+    "sha256": "eecb286cdad50cfaa40fb7d5bda3c5e7d012cbf5ef36ab5c782bf1b14a300c64",
+    "bytes": 2911
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_hybrid_scc_solver.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_hybrid_scc_solver.py",
+    "sha256": "0c9e6e7092d5241a4b0cc35708c091ad6314f27f13ec3665fc3c5f25a75c9bd1",
+    "bytes": 4215
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_iterative_solvers.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_iterative_solvers.py",
+    "sha256": "9a1d493cbd84975e1ccb26e822ac3000ee220e8f1d97d7d102f9791d43b4f473",
+    "bytes": 2118
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_jax_backend.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_jax_backend.py",
+    "sha256": "58b64ef10fa2a56beeceabf14c3edf3690de326f1c69d439454aec7512647942",
+    "bytes": 4262
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_market_clearing.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_market_clearing.py",
+    "sha256": "18e84453d1f855cf201eb51d7919934cb8418380b9c2b59d9ec2558e4b5bdbe3",
+    "bytes": 2524
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_market_invariants.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_market_invariants.py",
+    "sha256": "0eb1d02754c72a8c0422907d6cf5e1c0cc2df6b55e8979fded20551acc485a68",
+    "bytes": 1071
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_primal_dual.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_primal_dual.py",
+    "sha256": "6abedd695bc5a22b8207488c6dcdc2f9249b1eded0d86523149921be83c792b8",
+    "bytes": 2730
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_share_updates.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_share_updates.py",
+    "sha256": "fb20fb5c1d4c045f32a0eea8b55ffcd59caee9921e091bc6ceba79d70812e049",
+    "bytes": 1235
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_simple_split.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_simple_split.py",
+    "sha256": "05bb757268611d8827a7a1119f04ed5a7e4b5f5cb1bb919b628b463769f5e323",
+    "bytes": 1275
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_torch_backend.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_torch_backend.py",
+    "sha256": "0d04ef4ace66f49a05a521878a4f35c97a5e7d242a297d0b8afd2ed07e922777",
+    "bytes": 2597
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/tests/test_visualizations.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/tests/test_visualizations.py",
+    "sha256": "77c12395a9cfd8d5c73a75e0d0b8da90a9b0acfd19780dc0530b51458ebe051b",
+    "bytes": 8575
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz/uv.lock",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz/uv.lock",
+    "sha256": "1ca59a537c0d9c97742f8ae59b40ca9df857eb2a34064441c943908484272d78",
+    "bytes": 535889
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/.gitignore",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/.gitignore",
+    "sha256": "976e972bb345803ca6a5be74da83bd99156a3e206fbbff28f1e36c5fbdb3ecf0",
+    "bytes": 70
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/README.md",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/README.md",
+    "sha256": "39aaad93741703a69a0198a61e3b674dd8b5878273e3f095f9457daa5163bac1",
+    "bytes": 1067
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/SPEC.md",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/SPEC.md",
+    "sha256": "cdf22f39616cbf1b5d8a7d5d3166637a5b44350b212cf11da18c1db7cf402e7c",
+    "bytes": 43558
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/_visualization.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/_visualization.py",
+    "sha256": "a1542643dbafbd939f80bde15769899859cae79ff72061125310101e05b11741",
+    "bytes": 455
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/cyclic_economy/cycle_flow_b.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/cyclic_economy/cycle_flow_b.png",
+    "sha256": "b5e190449052d7d9374771024833f939de72ff794939f23e64bbe9905936cb35",
+    "bytes": 41957
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/cyclic_economy/equilibrium_dashboard_a.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/cyclic_economy/equilibrium_dashboard_a.png",
+    "sha256": "b1479e14a1358933c212d8a20c322bca55a7bf904034e2a076f7d82d238f3886",
+    "bytes": 139579
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/cyclic_economy/fixed_point_residual.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/cyclic_economy/fixed_point_residual.png",
+    "sha256": "989827564f3e0371d244b3af9c9ae4a48e225eec86e9eb5f72e2437882145836",
+    "bytes": 28351
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/decentralized_market/aggregate_bids.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/decentralized_market/aggregate_bids.png",
+    "sha256": "0d29dedf0cfeec1f31decbcad9e9a1c034832a41003d6c295222249f86ced8be",
+    "bytes": 37941
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/decentralized_market/inventories.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/decentralized_market/inventories.png",
+    "sha256": "5ae61e8dcea1266ec3d071b4bf0c2bbf4c590bfacd5072b4430ec0236dea2eb8",
+    "bytes": 34205
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/decentralized_market/market_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/decentralized_market/market_dashboard.png",
+    "sha256": "405c1eb30b31e046072ffa85e88d601cbafe6e74711af0d1012a9457c36d8c1d",
+    "bytes": 250046
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/decentralized_market/wealth_distribution.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/decentralized_market/wealth_distribution.png",
+    "sha256": "d8298958bb2f4f32b35bdea745c8d149b007072e9daf90231e52e2997e2d3315",
+    "bytes": 37559
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/planner_vs_market/planner_market_comparison.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/planner_vs_market/planner_market_comparison.png",
+    "sha256": "6aee3f84640fea1e86b2d70c5680bf20c7828695ef9a56ad028ced558ce957cf",
+    "bytes": 167137
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/planner_vs_market/wealth_vs_utility.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/planner_vs_market/wealth_vs_utility.png",
+    "sha256": "bfda3f3e0faece9f8b59a4d1ede1cb598091adb4ff06ce88456956cb4d83d267",
+    "bytes": 33563
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/planner_vs_market/welfare_comparison.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/planner_vs_market/welfare_comparison.png",
+    "sha256": "4c588cd2a5827fa36d0076d2fba82beac2837e638538600ccc84aa1fe068bf3a",
+    "bytes": 50836
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/production_chain/mine_adjoint.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/production_chain/mine_adjoint.png",
+    "sha256": "d08347182a2b257295c2b68c523316fc28d93e2996f3bbc2643f5bfda06cd151",
+    "bytes": 28917
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/production_chain/ore_flow.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/production_chain/ore_flow.png",
+    "sha256": "8aed91c66ebfb3374b1895c0825883b1d68384c4e24112260dcf87c688018fc2",
+    "bytes": 51152
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/production_chain/planner_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/production_chain/planner_dashboard.png",
+    "sha256": "a4b44930114fad1243a8169446c47bb5e72460c4ada8092e3f8ac7711eee69d3",
+    "bytes": 188172
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/simple_split/network.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/simple_split/network.png",
+    "sha256": "32bed42a252120cad7b415075c044b6438c4de4bb553612aa570a3f538e8bec9",
+    "bytes": 38402
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/simple_split/planner_dashboard.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/simple_split/planner_dashboard.png",
+    "sha256": "5fafffa80be0b3744cf041c714560a6a690b292562e9a0b4166e97e7ca45db6f",
+    "bytes": 250141
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/artifacts/simple_split/routing_shares.png",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/artifacts/simple_split/routing_shares.png",
+    "sha256": "b13115270b3ac7b25279681bcd1970a00a8bac4d051b061a7ed97bae3c003538",
+    "bytes": 51898
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/cyclic_economy.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/cyclic_economy.py",
+    "sha256": "1349478934aa15d895ddce5556c8c11a414758738f4e62672ee344e8ab741883",
+    "bytes": 1009
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/decentralized_market.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/decentralized_market.py",
+    "sha256": "0f1aa6581274ccca58b2809483a160484db6fdf4a9faa76f4b04043b2e06558f",
+    "bytes": 1050
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/planner_vs_market.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/planner_vs_market.py",
+    "sha256": "a515b32ba96dcfaf07fe56e79c7ba157a46ebc895b629729cf10fe6993f5006b",
+    "bytes": 1071
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/production_chain.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/production_chain.py",
+    "sha256": "4176cf4626faa4ebfdfe7e3ed7d669f96f2d1aafc1d31601c2a72ee5245bc95f",
+    "bytes": 1164
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/simple_split.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/simple_split.py",
+    "sha256": "deaf138d48bb20a797710253000b94c29f793ff9e07f287d51e6fc3bd6f0bf0f",
+    "bytes": 1210
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/examples/worker_leisure.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/examples/worker_leisure.py",
+    "sha256": "ef0540c79b1a710a6b5dacd0866a79cf08e6fa6a0b20332613335e9dcf3a7b7b",
+    "bytes": 580
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/__init__.py",
+    "sha256": "b327ea9fecb5382176a203d7864f2b2b59ecbee5644f0e1e97b61390d00afa12",
+    "bytes": 3146
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/__init__.py",
+    "sha256": "51365de051879a87a7b03f6e969165e3072234aaadfa189a4e557b076d8fd04f",
+    "bytes": 1154
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/admm.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/admm.py",
+    "sha256": "a2ca92fde0cf8d8cca20dfc439cd96f5ffc59999649c64eb0cba0efd78d434f5",
+    "bytes": 18247
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/augmented_lagrangian.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/augmented_lagrangian.py",
+    "sha256": "e595cb7fcab57eda05d2a2dda31f53cd824d9fa2b175ccc6dca22fd782615fe5",
+    "bytes": 11017
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/decentralized.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/decentralized.py",
+    "sha256": "a046272c64131fef4f599a80e348d8652141bc43e623cd4f45122ec9a9652479",
+    "bytes": 21454
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/logits.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/logits.py",
+    "sha256": "711b8bfa85e26db2de5ffbe985762bf97c54f69233ff1ce130749d2847b95fd3",
+    "bytes": 2416
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/mirror.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/mirror.py",
+    "sha256": "5352595ce342bf86e11209ce3e7e0afae898c6ccd09cd5f3df53a4aae0af2301",
+    "bytes": 1967
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/primal_dual.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/primal_dual.py",
+    "sha256": "f5a16d9693cd578c079a77cf0d569c74f275f789925d2a0ecc2c740852271cbc",
+    "bytes": 29020
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/projected.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/projected.py",
+    "sha256": "71bf5a830fe3d655cc3cd7d2f94c9e995a8d089fc5dd80c7b570e92efece8c8a",
+    "bytes": 1660
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/algorithms/shares.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/algorithms/shares.py",
+    "sha256": "60026512c0cf7ba0a5a02f6474455d84bb6d6f482c206e3a2c9933a443d06794",
+    "bytes": 14992
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/__init__.py",
+    "sha256": "40fc496eff2063142de1f3838d7c36dc208bcf8f7070e3ce541255564fbc5ffc",
+    "bytes": 812
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/agents.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/agents.py",
+    "sha256": "09fae1c85d9e281ec752a525607ec2074539c2ec83cf2815c1629fb53c25db7a",
+    "bytes": 499
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/budget.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/budget.py",
+    "sha256": "e747f497b6f845c79819e268424c7c7c972470c55efac41f7b8bdafe5f25ecdb",
+    "bytes": 4160
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/edge.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/edge.py",
+    "sha256": "c336028cec2abcb9f506fa59597fc3bc0b51c8963612952e6a29bc5893dda6ce",
+    "bytes": 469
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/goods.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/goods.py",
+    "sha256": "73e33da91d93789cc0596ec281ad4c4f41c6642165d9b627842c764872199fd9",
+    "bytes": 2560
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/graph.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/graph.py",
+    "sha256": "7eae2a9237bc07a74626c6a1266d475d8ea63b58dba576b26ed1e4d61a3e2c53",
+    "bytes": 6974
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/node.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/node.py",
+    "sha256": "3ec9e702d8c30fe91ab92f85b84348ce3297bb173605472c8482fa83a66afe0a",
+    "bytes": 2252
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/state.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/state.py",
+    "sha256": "f0085dcbb71394474a3f3b6f20949a2cb7840e570c6623ee01030154b55a2c93",
+    "bytes": 714
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/core/types.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/core/types.py",
+    "sha256": "5a8bab19cdfe16d21521b11905793778c6bde2638fbe1d07d2308e1450f85935",
+    "bytes": 659
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/__init__.py",
+    "sha256": "493698fc1e2536106b2af5a939d082151928301e8e7a1c4ce587571039e33288",
+    "bytes": 889
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/comparison.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/comparison.py",
+    "sha256": "72f27bb3f22aabc166a3a95b6d87fe964811c3ce0d863d4220e1789649268290",
+    "bytes": 903
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/equilibrium.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/equilibrium.py",
+    "sha256": "7f8a29f5fd713b5a331f67a06cfb016021d7589d8df3db9e6df67a8080530333",
+    "bytes": 282
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/gradients.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/gradients.py",
+    "sha256": "00e60c9f473dbe1800b55e4122d49512584c5dedbfbd86e649665c78e0cb3f0d",
+    "bytes": 4412
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/inequality.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/inequality.py",
+    "sha256": "1a97ec20850c787b2ecd4a29b5093b4a990bdbf2ab69af0648923052b819773e",
+    "bytes": 425
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/residuals.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/residuals.py",
+    "sha256": "f4492d4de367602efa9a181b24fb04c8e60890f8544cd848f8a54cb232524a95",
+    "bytes": 619
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/stability.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/stability.py",
+    "sha256": "1fa2592c8e1794a6b2d301d2dbb87e2cf367cb06b8c27bc1a038d30fd7ce25a8",
+    "bytes": 1278
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/diagnostics/welfare.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/diagnostics/welfare.py",
+    "sha256": "8b101c825acc06a2080a117e15868ab4f9a3f7d102771e4e6e012c1a2e820e9e",
+    "bytes": 320
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/functions/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/functions/__init__.py",
+    "sha256": "36a253ebc0600a917318f09928ba817c60fa508b79c08784dae959f085748dc9",
+    "bytes": 1144
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/functions/autodiff.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/functions/autodiff.py",
+    "sha256": "27250ccfa48b4dafe49fe72a5b0e7cb39ba98b2d8f7536900e37ce55a7e308d2",
+    "bytes": 8784
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/functions/production.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/functions/production.py",
+    "sha256": "2899c368ec330387aac46df61f9b1a6a412b02fa693b081e85f08e3a9b46a904",
+    "bytes": 7513
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/functions/utility.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/functions/utility.py",
+    "sha256": "66e6c73f4044792d6c3c2c9b6f4eb408a3703408b912475daec8b7adbf696cfe",
+    "bytes": 8426
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/market/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/market/__init__.py",
+    "sha256": "d4a28084da7c46f6df569a8cc7255d43df912a44e1d29747ba29e867f98718ac",
+    "bytes": 1573
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/market/bids.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/market/bids.py",
+    "sha256": "56d88827bd0eb9c760e8ab0172c2dfaa6334a0d5171048e69ffe26a4a3850093",
+    "bytes": 9487
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/market/clearing.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/market/clearing.py",
+    "sha256": "e37c4112041768e6d7b3a82ca1815036371d9bf1ff58c38ddb1fc89b2972fb0b",
+    "bytes": 7040
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/market/inventory.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/market/inventory.py",
+    "sha256": "8facac8be65bcd1a574e1ad3b196019ed0eaed50a5af00af3207b27429414d93",
+    "bytes": 345
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/market/policies.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/market/policies.py",
+    "sha256": "932288a082ffee253567590c3277a7f39302c0740b0c34af1485e5d5d306bdb7",
+    "bytes": 1346
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/market/pricing.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/market/pricing.py",
+    "sha256": "1826688f09c5116f2b6f9286489a94ed11778f9e4cf830792c4317ba36ae2489",
+    "bytes": 1839
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/market/wealth.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/market/wealth.py",
+    "sha256": "ab5910bab433090c4c4b5e7da7cccfccde7cec437815514572f9268a6dda0084",
+    "bytes": 358
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/solvers/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/solvers/__init__.py",
+    "sha256": "dd1b6c71af4ea481a568e90c07e1e6da575e5de53db4f2c957b4e00590e1c292",
+    "bytes": 858
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/solvers/adjoint.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/solvers/adjoint.py",
+    "sha256": "c75cf785dd7aedb3d410157985a3477b1dda9ffe13580541547351d1aafb4d79",
+    "bytes": 6158
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/solvers/dag.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/solvers/dag.py",
+    "sha256": "4508c67de7bf50619af06271edf32e508812d1c163a327c1d9314c0022e62998",
+    "bytes": 4678
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/solvers/fixed_point.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/solvers/fixed_point.py",
+    "sha256": "b3ef1e8a4229194cc53458423ba89d82081ec0143c43d89f4202ec8ba2ff147f",
+    "bytes": 11743
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/solvers/linear.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/solvers/linear.py",
+    "sha256": "edae2f4566895bd8481b993aa05b1f35a82c8237c40144bb8d77d1b1c17fc942",
+    "bytes": 7831
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/solvers/scc.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/solvers/scc.py",
+    "sha256": "d645e1f73cf4b3e3c605193054d610650972a64b1878a81217f00df4099766c9",
+    "bytes": 15505
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/viz/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/viz/__init__.py",
+    "sha256": "b6c9be2c7571b220bfa77662944f062b5caac5df9995aca4acab86701dd7be70",
+    "bytes": 2771
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/viz/animation.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/viz/animation.py",
+    "sha256": "eeaa51ef8b675d596cdc40d75d22c31dbbb709374a7e7fa3e2a66720c9dad5ff",
+    "bytes": 3269
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/viz/comparison.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/viz/comparison.py",
+    "sha256": "2395feba616f91d237f8283da6d56fddb74f9ff6cb7c4924cddf16a074426ef0",
+    "bytes": 4739
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/viz/experiments.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/viz/experiments.py",
+    "sha256": "dbac5f0d6ed1c7491cb180ea3bd31b8b4a16e9e662f9ff84860a56156c9d620d",
+    "bytes": 17617
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/viz/graph.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/viz/graph.py",
+    "sha256": "733e6c0f27842dd265e3ce7b4015beda238ef5084d3b99a3f656c6d9a2d93833",
+    "bytes": 11782
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/marketgrad/viz/histories.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/marketgrad/viz/histories.py",
+    "sha256": "1c6d7a990862f938028d8223ceda820e6a38e2e32089040fce8ce06aaa792de8",
+    "bytes": 12650
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/01_law_of_one_price.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/01_law_of_one_price.ipynb",
+    "sha256": "8c8e4e0fb5769a3ba0794022a04f57583e50307d37c5243b380361b9f0ce4916",
+    "bytes": 273620
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/01_law_of_one_price.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/01_law_of_one_price.py",
+    "sha256": "ee54f6c4098cf818357727ddbb9dadda96c14e9a833a6fd005218567bd83a748",
+    "bytes": 7077
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/02_allocation_on_the_simplex.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/02_allocation_on_the_simplex.ipynb",
+    "sha256": "1cf7fa295fc4ee83899f00e5cb7e0957274090b33c7ff335977a54276c2e16a5",
+    "bytes": 178064
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/02_allocation_on_the_simplex.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/02_allocation_on_the_simplex.py",
+    "sha256": "8ebc1875166e55d1c152ef22ff92e1fd8e788463b4d353d051677b57f5a228b9",
+    "bytes": 6324
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/03_optimizer_geometry_race.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/03_optimizer_geometry_race.ipynb",
+    "sha256": "d5e62ddeec1621aea22023d8d6d2bfa083218860ccc3551cb958e26990abeaac",
+    "bytes": 375723
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/03_optimizer_geometry_race.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/03_optimizer_geometry_race.py",
+    "sha256": "d01a2e95eab2937dd80f4201336c4852341a41e451a642ebba8204061eaedac3",
+    "bytes": 9069
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/04_supply_chain_backprop.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/04_supply_chain_backprop.ipynb",
+    "sha256": "2aeaa58f7a362f8cc8de9c6e2c600a9bf068c06adaf9a5cca2583517a81fad64",
+    "bytes": 425180
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/04_supply_chain_backprop.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/04_supply_chain_backprop.py",
+    "sha256": "c58a1ba9776e355f83256bf0e6415a8b44e580324de5db2a1cae7e73a601d412",
+    "bytes": 8323
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/05_cyclic_phase_portrait.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/05_cyclic_phase_portrait.ipynb",
+    "sha256": "8251d16840a97dc44c8f392ee079a8363b6e6162d9a60997c8ee4e3c6b758505",
+    "bytes": 459301
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/05_cyclic_phase_portrait.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/05_cyclic_phase_portrait.py",
+    "sha256": "6734a2135e259488cd9cd00d493a7957773a7d1dcaf0ed68893cdad552a0acce",
+    "bytes": 10160
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/06_cobweb_and_stability.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/06_cobweb_and_stability.ipynb",
+    "sha256": "67557bc87525a62e4afc98ebc1a481723bd1a8d908428a9b9f357538575416fc",
+    "bytes": 492551
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/06_cobweb_and_stability.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/06_cobweb_and_stability.py",
+    "sha256": "5c938a51f569e79913885c51fda877f4254598dd9aa35d641750e2217d1742a8",
+    "bytes": 9101
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/07_bifurcation_and_hysteresis.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/07_bifurcation_and_hysteresis.ipynb",
+    "sha256": "35cef4c7a4bf8feecd0ab7979cd1b13eadb6395f2d6427265161d549d5d0e171",
+    "bytes": 184121
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/07_bifurcation_and_hysteresis.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/07_bifurcation_and_hysteresis.py",
+    "sha256": "4c25439f1bfc088beddf21ec5866104c2a7db17884b5698b574c62fbeccc3efd",
+    "bytes": 9749
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/08_welfare_landscape_and_the_cliff.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/08_welfare_landscape_and_the_cliff.ipynb",
+    "sha256": "0d94d26dc1dedffde1f9829e37d52b63d429379b5b2bea7d178c9034e82bfd77",
+    "bytes": 349217
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/08_welfare_landscape_and_the_cliff.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/08_welfare_landscape_and_the_cliff.py",
+    "sha256": "8a00a8d148d5e8b34c77e8231504591c6cad2e853dd5a1d6f3f40d237022f1f0",
+    "bytes": 15228
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/09_neural_network_exact_analogy.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/09_neural_network_exact_analogy.ipynb",
+    "sha256": "f7f1b06286e438868fd6354058cdaf7bcf29c4e081a9a87cbb6575d5002b068c",
+    "bytes": 53698
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/09_neural_network_exact_analogy.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/09_neural_network_exact_analogy.py",
+    "sha256": "18e3f73bb47daf5fe8b075aad7dc3924832bede68bb85baa9b2e355ba0781203",
+    "bytes": 8739
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/10_deq_implicit_backprop.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/10_deq_implicit_backprop.ipynb",
+    "sha256": "615e5ac4e305b6304e60b5d161b6f9b1538d3fefb3ecc0c83585c431f1e89cf3",
+    "bytes": 169666
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/10_deq_implicit_backprop.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/10_deq_implicit_backprop.py",
+    "sha256": "b5ac0508141b41a5b1706c9eb2da3195bc8872103679bf3f3fabc6f6a5627a79",
+    "bytes": 11827
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/11_shocks_and_reallocation.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/11_shocks_and_reallocation.ipynb",
+    "sha256": "0b85f1259f6d9bbac19f054be7967d4ae99ac28dacf20911b0cda8695eaada18",
+    "bytes": 367888
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/11_shocks_and_reallocation.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/11_shocks_and_reallocation.py",
+    "sha256": "5595aed0135ed499e938654bf72a834b873ad063b5a86e8613e5f716ff3b3006",
+    "bytes": 11817
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/12_tipping_point_shocks.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/12_tipping_point_shocks.ipynb",
+    "sha256": "8adbb2211fce312b3884684197a204e7bf0ff2b8419bc29db04df62fa0aecf11",
+    "bytes": 238544
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/12_tipping_point_shocks.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/12_tipping_point_shocks.py",
+    "sha256": "16e1e3e8c11fb740d827b790c828bb4e8aa0f2f09f67db43332c6c485a81d10c",
+    "bytes": 9819
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/13_constraint_shock_primal_dual.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/13_constraint_shock_primal_dual.ipynb",
+    "sha256": "44c63f9e30aa0606ec152d9bb46f6354bf3a8fbd94253ebaa560f52e0f66b44c",
+    "bytes": 239463
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/13_constraint_shock_primal_dual.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/13_constraint_shock_primal_dual.py",
+    "sha256": "f31c993235f866281bc441fa7095305fdd1669d719f4c12cb0dbf2bade1e30d9",
+    "bytes": 8618
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/README.md",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/README.md",
+    "sha256": "1c31ea411f3161dd1b9d2aa0c737af44aaefac72c6971729e76fd25798ad1e25",
+    "bytes": 6403
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/merged.ipynb",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/merged.ipynb",
+    "sha256": "3d04d23ac0f2acc1004a4777618aeac8fef490e7b644650feef6d23afae4db3a",
+    "bytes": 3803579
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/notebooks/merged.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/notebooks/merged.py",
+    "sha256": "de16ac900f8b17b4507a53c2fb0cfc20e2d0779f52c1a07d953bb7e104f19559",
+    "bytes": 123904
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/pyproject.toml",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/pyproject.toml",
+    "sha256": "7874277b3ff376f0f14dd1f9338ab08d50026dca8c7f62607ea5eddd50e45bb1",
+    "bytes": 944
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/__init__.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/__init__.py",
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "bytes": 1
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_admm.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_admm.py",
+    "sha256": "8fc42cb4e0e92dccce4c1047fcbf78afa438086fca71deae22d65f2512b811e7",
+    "bytes": 2934
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_augmented_lagrangian.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_augmented_lagrangian.py",
+    "sha256": "3a99ebb9a1116f7916fc5d05d443fa81e8e098b61640ec32d743a5ea74100cfa",
+    "bytes": 2727
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_bid_policies.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_bid_policies.py",
+    "sha256": "d49e177ede928899e73a877a38bf8a285b95d983478dcbdc4d91be1b9489718a",
+    "bytes": 5165
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_budget_constraints.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_budget_constraints.py",
+    "sha256": "96483792e65cf83f58277c2aa132e509e0f47cc0be27efe1a93e33465264ca03",
+    "bytes": 3969
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_cyclic_fixed_point.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_cyclic_fixed_point.py",
+    "sha256": "cd887525d32ac4863abcef89f297ad6298bbd24f4168810bf7d5e8b7493b7261",
+    "bytes": 1668
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_dag_backprop.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_dag_backprop.py",
+    "sha256": "997ed76942e170808e52a9b24d55532074836af33bb5f2efdca71d3b50bd406b",
+    "bytes": 1519
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_decentralized_schedules.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_decentralized_schedules.py",
+    "sha256": "eecb286cdad50cfaa40fb7d5bda3c5e7d012cbf5ef36ab5c782bf1b14a300c64",
+    "bytes": 2911
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_hybrid_scc_solver.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_hybrid_scc_solver.py",
+    "sha256": "0c9e6e7092d5241a4b0cc35708c091ad6314f27f13ec3665fc3c5f25a75c9bd1",
+    "bytes": 4215
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_iterative_solvers.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_iterative_solvers.py",
+    "sha256": "9a1d493cbd84975e1ccb26e822ac3000ee220e8f1d97d7d102f9791d43b4f473",
+    "bytes": 2118
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_jax_backend.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_jax_backend.py",
+    "sha256": "58b64ef10fa2a56beeceabf14c3edf3690de326f1c69d439454aec7512647942",
+    "bytes": 4262
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_market_clearing.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_market_clearing.py",
+    "sha256": "18e84453d1f855cf201eb51d7919934cb8418380b9c2b59d9ec2558e4b5bdbe3",
+    "bytes": 2524
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_market_invariants.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_market_invariants.py",
+    "sha256": "0eb1d02754c72a8c0422907d6cf5e1c0cc2df6b55e8979fded20551acc485a68",
+    "bytes": 1071
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_primal_dual.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_primal_dual.py",
+    "sha256": "6abedd695bc5a22b8207488c6dcdc2f9249b1eded0d86523149921be83c792b8",
+    "bytes": 2730
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_share_updates.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_share_updates.py",
+    "sha256": "fb20fb5c1d4c045f32a0eea8b55ffcd59caee9921e091bc6ceba79d70812e049",
+    "bytes": 1235
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_simple_split.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_simple_split.py",
+    "sha256": "05bb757268611d8827a7a1119f04ed5a7e4b5f5cb1bb919b628b463769f5e323",
+    "bytes": 1275
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_torch_backend.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_torch_backend.py",
+    "sha256": "0d04ef4ace66f49a05a521878a4f35c97a5e7d242a297d0b8afd2ed07e922777",
+    "bytes": 2597
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/tests/test_visualizations.py",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/tests/test_visualizations.py",
+    "sha256": "113bb2eef3e238688af409852abee3a48dba9cde18a3f6b636c0bc1da2f2044e",
+    "bytes": 8366
+  },
+  {
+    "source": "/home/manyu/gdrive/research/marketgrad/code/fable-viz-full/uv.lock",
+    "archive_path": "gdrive-archives/2026-10-24/fable-viz-full/uv.lock",
+    "sha256": "1ca59a537c0d9c97742f8ae59b40ca9df857eb2a34064441c943908484272d78",
+    "bytes": 535889
+  }
+]

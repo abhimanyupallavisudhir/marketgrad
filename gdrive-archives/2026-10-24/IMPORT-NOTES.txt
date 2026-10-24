@@ -1,0 +1,10 @@
+Historical GDrive working-tree snapshots, imported 2026-10-24.
+These are separate from the current main branch and are not a merge of conflicting drafts.
+Original GDrive working copies remain unchanged.
+Build auxiliaries, editor state, credentials, and Git-internal backups are omitted.
+For Pramana, additional historical ignored data is stored separately under gdrive-archive-data/2026-10-24/pramana-old.
+
+Sources:
+research/marketgrad/code/human-edited
+research/marketgrad/code/fable-viz
+research/marketgrad/code/fable-viz-full
